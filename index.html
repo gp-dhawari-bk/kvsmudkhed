@@ -7,29 +7,28 @@
   <style>
     :root{--bg:#f4f6f8;--card:#fff;--ink:#1b2430;--brand:#0f5132;--accent:#d97706;--line:#dce3ea}
     *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+    .topbar{background:#0b3d26;color:#fff;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px}
+    .topbar a{color:#ffd166;text-decoration:none}
+    .lang-btn{background:#fff;color:var(--brand);border:0;border-radius:4px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px}
     header{background:#fff;border-bottom:4px solid var(--brand);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .logos{display:flex;gap:12px;align-items:center} .logos img{height:64px;width:auto;object-fit:contain}
-
-    .nav-wrap{position:relative;background:var(--brand);border-bottom:1px solid rgba(255,255,255,.15)}
-    .nav-wrap::after{content:"";position:absolute;right:0;top:0;bottom:0;width:28px;background:linear-gradient(to left,var(--brand),transparent);pointer-events:none}
-    nav{display:flex;flex-wrap:nowrap;gap:8px;padding:10px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none}
+    .search-bar{display:flex;gap:6px;width:100%;max-width:340px}
+    .search-bar input{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:13.5px}
+    .nav-wrap{position:relative;background:var(--brand)}
+    nav{display:flex;flex-wrap:nowrap;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
     nav::-webkit-scrollbar{display:none}
-    .nav-tab{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);padding:10px 15px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;scroll-snap-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .nav-tab{flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 13px;border-radius:8px;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
     .nav-tab.active{background:#fff;color:var(--brand);border-color:#fff}
-    @media (min-width:769px){
-      .nav-wrap::after{display:none}
-      nav{flex-wrap:wrap;overflow-x:visible;padding:9px 16px}
-      .nav-tab{min-height:40px;padding:8px 13px;font-size:13.5px}
-    }
-
+    @media (min-width:769px){nav{flex-wrap:wrap;overflow-x:visible;padding:9px 16px}}
     .ticker{background:#fff3cd;border-bottom:1px solid #ffe69c;padding:8px 16px;font-size:14px}
-    main{max-width:1160px;margin:18px auto;padding:0 16px}
+    main{max-width:1180px;margin:18px auto;padding:0 16px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:none}
     .card.active{display:block}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
     .stat{border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
-    .stat .num{font-size:26px;font-weight:700;color:var(--brand)}
-    .demo-table-wrap{margin-top:16px;overflow-x:auto}
+    .stat .num{font-size:24px;font-weight:700;color:var(--brand)}
+    .info-box{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fafcfd}
+    .demo-table-wrap{margin-top:14px;overflow-x:auto}
     .demo-table th{background:#f0f6f2;color:var(--brand)}
     .leader-card{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center}
     .leader-card img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--brand);background:#eee}
@@ -37,547 +36,418 @@
     .meter-fill{height:100%;background:var(--brand);width:0;transition:width .6s ease}
     .mini-bar{height:10px;background:#e9ecef;border-radius:999px;overflow:hidden;margin-top:6px}
     .mini-fill{height:100%;background:var(--accent);width:0;transition:width .6s ease}
-    table{width:100%;border-collapse:collapse;font-size:14px} th,td{border:1px solid var(--line);padding:8px;text-align:left}
+    table{width:100%;border-collapse:collapse;font-size:14px} th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
     .tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-    .tabs button{min-height:42px;padding:8px 14px;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:6px;cursor:pointer;font-weight:600}
+    .tabs button{min-height:40px;padding:7px 13px;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:6px;cursor:pointer;font-weight:600}
     .tabs button.active{background:var(--brand);color:#fff}
-
-    /* Auto-scroll Photo Strip */
+    .note-box{margin-top:14px;padding:12px;border-radius:8px;background:#fff8e6;border:1px solid #f2d388;font-size:13.5px}
+    .search-results{display:none;background:#fff;border:2px solid var(--brand);border-radius:10px;padding:14px;margin-bottom:16px}
+    .search-results.show{display:block}
+    .budget-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;margin-bottom:14px}
+    .legend-item{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+    .legend-dot{width:14px;height:14px;border-radius:3px;flex:0 0 auto}
     .scroll-box{overflow:hidden;border:1px solid var(--line);border-radius:10px;padding:12px;background:#f9fbfc}
     .photo-track{display:flex;gap:12px;width:max-content;animation:photoScroll 28s linear infinite}
     .scroll-box:hover .photo-track,.scroll-box.paused .photo-track{animation-play-state:paused}
     .photo-item{width:230px;flex:0 0 auto;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
     .photo-item img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:#000}
-    .photo-item figcaption{font-size:12.5px;margin-top:6px;word-break:break-word}
     @keyframes photoScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-    /* Auto-scroll Projects Table */
-    .table-scroll{max-height:280px;overflow:hidden;border:1px solid var(--line);border-radius:8px;position:relative}
-    .table-scroll.paused tbody{animation-play-state:paused}
-    .table-scroll:hover tbody{animation-play-state:paused}
+    .table-scroll{max-height:280px;overflow:hidden;border:1px solid var(--line);border-radius:8px}
+    .table-scroll.paused tbody,.table-scroll:hover tbody{animation-play-state:paused}
     .table-scroll tbody{display:block;animation:tableScroll 22s linear infinite}
     .table-scroll thead,.table-scroll tbody tr{display:table;width:100%;table-layout:fixed}
-    .table-scroll.manual-scroll{overflow-y:auto}
-    .table-scroll.manual-scroll tbody{animation:none}
+    .table-scroll.manual-scroll{overflow-y:auto}.table-scroll.manual-scroll tbody{animation:none}
     @keyframes tableScroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
-
     .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
     .media-grid video{width:100%;border-radius:8px;background:#000}
-    .video-link-card{border:1px solid var(--line);border-radius:8px;padding:14px;background:#f9fbfc;display:flex;flex-direction:column;gap:8px}
-    .video-link-card a{color:var(--brand);font-weight:600;text-decoration:none}
-
     .receipt{display:none;position:relative;overflow:hidden;margin-top:14px;border:2px dashed var(--brand);background:#f8fdf9;border-radius:10px;padding:14px}
     .receipt.show{display:block}
-    .receipt::before{content:"ग्रा.पं. धावरी बु.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:rgba(15,81,50,.07);transform:rotate(-24deg);pointer-events:none;z-index:0;user-select:none}
+    .receipt::before{content:"ग्रा.पं. धावरी बु.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:rgba(15,81,50,.07);transform:rotate(-24deg);pointer-events:none}
     .receipt > *{position:relative;z-index:1}
-    .receipt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #c5e1ce;padding-bottom:10px;margin-bottom:8px}
+    .receipt-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #c5e1ce;padding-bottom:10px;margin-bottom:8px}
     .receipt-logo{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px}
     .receipt-qr{width:88px;height:88px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px}
     .receipt-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #d6e9dc;font-size:14px}
-    .receipt-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:26px;padding-top:12px;font-size:13px}
-    .sign-box{min-width:170px;text-align:center}
-    .sign-line{border-top:1px solid #1b2430;padding-top:4px;font-weight:600}
-    .btn{min-height:44px;background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:600}
-    .btn-sec{min-height:44px;background:#1b2430;color:#fff;border:0;padding:9px 14px;border-radius:6px;cursor:pointer;font-size:13px}
-    footer{background:#1b2430;color:#fff;padding:16px 20px;margin-top:24px;text-align:center;font-size:14px}
+    .receipt-sign{display:flex;justify-content:space-between;gap:16px;margin-top:26px;padding-top:12px;font-size:13px}
+    .sign-box{min-width:170px;text-align:center}.sign-line{border-top:1px solid #1b2430;padding-top:4px;font-weight:600}
+    .btn{min-height:42px;background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:600}
+    .btn-sec{min-height:42px;background:#1b2430;color:#fff;border:0;padding:9px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+    footer{background:#1b2430;color:#fff;padding:18px 20px;margin-top:24px;text-align:center;font-size:13.5px}
     footer a{color:#ffd166;text-decoration:none;margin:0 8px}
-
-    @media print {
-      body * { visibility: hidden; }
-      #receipt-box, #receipt-box * { visibility: visible; }
-      #receipt-box {
-        display: block !important;
-        position: fixed;
-        left: 0; top: 0;
-        width: 100%;
-        border: 2px solid #000;
-        background: #fff;
-        padding: 20px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      #receipt-box::before { color: rgba(15,81,50,.09); }
-      .receipt-sign { margin-top: 44px; }
-      .no-print { display: none !important; }
-    }
+    @media print{body *{visibility:hidden} body.print-cert #cert-receipt,body.print-cert #cert-receipt *,body:not(.print-cert) #receipt-box,body:not(.print-cert) #receipt-box *{visibility:visible} .receipt.printing{display:block!important;position:fixed;left:0;top:0;width:100%;border:2px solid #000;background:#fff;padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact} .no-print{display:none!important}}
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <span id="ownership-bar">ग्रामपंचायत कार्यालय धावरी बु. | gpdhawri.in</span>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a id="weather-link" target="_blank" rel="noopener">🌦️ हवामान</a>
+      <button type="button" id="lang-toggle" class="lang-btn">English</button>
+    </div>
+  </div>
   <header>
     <div class="logos">
-      <img id="emblem-logo" alt="महाराष्ट्र शासन चिन्ह" />
+      <img id="emblem-logo" alt="Emblem" />
       <div>
         <h1 id="site-heading" style="margin:0;font-size:20px">ग्रामपंचायत धावरी बु.</h1>
+        <small id="site-slogan" style="color:var(--brand);font-weight:600"></small><br/>
         <small id="site-meta"></small>
       </div>
     </div>
-    <img id="campaign-logo" class="logos" style="height:64px" alt="समृद्ध पंचायत राज अभियान" />
+    <div class="search-bar">
+      <input type="search" id="site-search" placeholder="शोधा / Search..." />
+      <button type="button" id="search-btn" class="btn">शोधा</button>
+    </div>
+    <img id="campaign-logo" style="height:64px;object-fit:contain" alt="Campaign" />
   </header>
-
   <div class="nav-wrap">
-    <nav id="main-tabs" role="tablist" aria-label="मुख्य विभाग">
-      <button class="nav-tab active" data-tab="stats">गावाची झलक</button>
-      <button class="nav-tab" data-tab="state-leaders">राज्य नेतृत्व</button>
-      <button class="nav-tab" data-tab="leaders">मार्गदर्शन</button>
-      <button class="nav-tab" data-tab="dashboard">माझे गाव, माझी प्रगती</button>
-      <button class="nav-tab" data-tab="officials">पदाधिकारी</button>
-      <button class="nav-tab" data-tab="forms">अर्ज (PDF)</button>
-      <button class="nav-tab" data-tab="projects">विकासकामे</button>
-      <button class="nav-tab" data-tab="notices">सूचना</button>
-      <button class="nav-tab" data-tab="gallery">फोटो व व्हिडिओ</button>
-      <button class="nav-tab" data-tab="rti">RTI ४(१)(ब)</button>
-      <button class="nav-tab" data-tab="tax">कर भरणा</button>
-      <button class="nav-tab" data-tab="complaint">तक्रार</button>
+    <nav id="main-tabs">
+      <button class="nav-tab active" data-tab="stats" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</button>
+      <button class="nav-tab" data-tab="about" data-mr="ग्रामपंचायतीबद्दल" data-en="About GP">ग्रामपंचायतीबद्दल</button>
+      <button class="nav-tab" data-tab="state-leaders" data-mr="राज्य नेतृत्व" data-en="State Leaders">राज्य नेतृत्व</button>
+      <button class="nav-tab" data-tab="leaders" data-mr="मार्गदर्शन" data-en="Officials Guide">मार्गदर्शन</button>
+      <button class="nav-tab" data-tab="projects" data-mr="प्रकल्प" data-en="Projects">प्रकल्प</button>
+      <button class="nav-tab" data-tab="schemes" data-mr="योजना" data-en="Schemes">योजना</button>
+      <button class="nav-tab" data-tab="notices" data-mr="सूचना" data-en="Notices">सूचना</button>
+      <button class="nav-tab" data-tab="infra" data-mr="पायाभूत सुविधा" data-en="Infrastructure">पायाभूत सुविधा</button>
+      <button class="nav-tab" data-tab="budget" data-mr="अर्थसंकल्प" data-en="Budget">अर्थसंकल्प</button>
+      <button class="nav-tab" data-tab="services" data-mr="लोकसेवा व दाखला" data-en="RTS Services">लोकसेवा व दाखला</button>
+      <button class="nav-tab" data-tab="forms" data-mr="अर्ज (PDF)" data-en="Forms (PDF)">अर्ज (PDF)</button>
+      <button class="nav-tab" data-tab="culture" data-mr="संस्कृती" data-en="Culture">संस्कृती</button>
+      <button class="nav-tab" data-tab="employment" data-mr="रोजगार" data-en="Employment">रोजगार</button>
+      <button class="nav-tab" data-tab="education" data-mr="शिक्षण" data-en="Education">शिक्षण</button>
+      <button class="nav-tab" data-tab="environment" data-mr="पर्यावरण" data-en="Environment">पर्यावरण</button>
+      <button class="nav-tab" data-tab="gallery" data-mr="गॅलरी" data-en="Gallery">गॅलरी</button>
+      <button class="nav-tab" data-tab="social" data-mr="सोशल मीडिया" data-en="Social Media">सोशल मीडिया</button>
+      <button class="nav-tab" data-tab="rti" data-mr="RTI ४(१)(ब)" data-en="RTI 4(1)(b)">RTI ४(१)(ब)</button>
+      <button class="nav-tab" data-tab="tax" data-mr="कर भरणा" data-en="Tax">कर भरणा</button>
+      <button class="nav-tab" data-tab="complaint" data-mr="तक्रार" data-en="Grievance">तक्रार</button>
+      <button class="nav-tab" data-tab="dashboard" data-mr="प्रगती डॅशबोर्ड" data-en="Progress">प्रगती डॅशबोर्ड</button>
+      <button class="nav-tab" data-tab="contact" data-mr="संपर्क व साइटमॅप" data-en="Contact">संपर्क व साइटमॅप</button>
     </nav>
   </div>
-
   <div class="ticker" id="ticker-box"></div>
-
   <main>
-    <section id="tab-stats" class="card active">
-      <h2>गावाची झलक</h2>
-      <div class="grid" id="stats-grid"></div>
-
-      <div class="demo-table-wrap">
-        <h3 style="margin:14px 0 8px">लोकसंख्या व मतदार विभागणी</h3>
-        <table class="demo-table">
-          <thead>
-            <tr>
-              <th>तपशील</th>
-              <th>पुरुष</th>
-              <th>स्त्री</th>
-              <th>इतर</th>
-              <th>एकूण</th>
-            </tr>
-          </thead>
-          <tbody id="demographics-body"></tbody>
-        </table>
+    <div id="search-results" class="search-results">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">शोध निकाल</h3><button type="button" onclick="document.getElementById('search-results').classList.remove('show')" class="btn-sec">बंद</button></div>
+      <div id="search-list"></div>
+    </div>
+    <section id="tab-stats" class="card active"><h2>गाव एक दृष्टिक्षेपात</h2><div class="grid" id="stats-grid"></div><div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>तपशील</th><th>पुरुष</th><th>स्त्री</th><th>इतर</th><th>एकूण</th></tr></thead><tbody id="demographics-body"></tbody></table></div></section>
+    <section id="tab-about" class="card"><h2>ग्रामपंचायतीबद्दल</h2><div class="info-box"><p id="about-history"></p><p id="about-vision"></p></div><div class="grid" id="officials-grid" style="margin:12px 0"></div><table><thead><tr><th>सेवा</th><th>फोन</th></tr></thead><tbody id="emergency-body"></tbody></table></section>
+    <section id="tab-state-leaders" class="card"><h2>राज्य नेतृत्व</h2><div class="grid" id="state-leaders-grid"></div></section>
+    <section id="tab-leaders" class="card"><h2>वरिष्ठ अधिकारी</h2><div class="grid" id="leaders-grid"></div></section>
+    <section id="tab-projects" class="card"><h2>विकासकामे</h2><div class="tabs" id="project-tabs"><button data-filter="all" class="active">सर्व</button><button data-filter="done">पूर्ण</button><button data-filter="ongoing">सुरू</button><button data-filter="planned">प्रस्तावित</button><button type="button" id="toggle-project-scroll">ऑटो-स्क्रोल: चालू</button></div><div class="table-scroll" id="project-scroll-box"><table><thead><tr><th>काम</th><th>वर्ष</th><th>निधी</th><th>स्थिती</th></tr></thead><tbody id="projects-body"></tbody></table></div></section>
+    <section id="tab-schemes" class="card"><h2>योजना</h2><table><thead><tr><th>योजना</th><th>स्तर</th><th>पात्रता</th></tr></thead><tbody id="schemes-body"></tbody></table></section>
+    <section id="tab-notices" class="card"><h2>सूचना</h2><div id="notices-list"></div><p><a id="meeting-link" target="_blank" rel="noopener">meetingonline.gov.in →</a></p></section>
+    <section id="tab-infra" class="card"><h2>पायाभूत सुविधा</h2><div class="grid" id="infra-grid"></div></section>
+    <section id="tab-budget" class="card">
+      <h2>अर्थसंकल्प आणि पारदर्शकता</h2>
+      <div class="grid" id="budget-summary" style="margin-bottom:14px"></div>
+      <div class="budget-wrap">
+        <svg id="budget-pie" viewBox="0 0 220 220" width="220" height="220" aria-label="Budget Pie Chart"></svg>
+        <div id="budget-legend"></div>
+      </div>
+      <table><thead><tr><th>विभाग</th><th>रक्कम (₹)</th></tr></thead><tbody id="budget-body"></tbody></table>
+    </section>
+    <section id="tab-services" class="card">
+      <h2>लोकसेवा हक्क अधिनियम २०१५ (RTS)</h2>
+      <div class="demo-table-wrap"><table><thead><tr><th>अ.क्र.</th><th>सेवा</th><th>कालमर्यादा</th><th>अधिकारी</th><th>कागदपत्रे</th><th>नोंद</th></tr></thead><tbody id="rts-body"></tbody></table></div>
+      <div class="note-box"><strong>टीप:</strong> बंद/वगळलेल्या दाखल्यांसाठी स्वयंघोषणापत्र लागू; मूळ पडताळणी कार्यालयात.</div>
+      <form id="cert-form" method="POST" style="margin-top:16px">
+        <h3>ऑनलाइन प्रमाणपत्र अर्ज</h3>
+        <select id="cert-service" style="width:100%;padding:10px;margin-bottom:8px">
+          <option value="जन्म नोंद दाखला (7 दिवस)">जन्म नोंद दाखला (7 दिवस)</option>
+          <option value="मृत्यू नोंद दाखला (7 दिवस)">मृत्यू नोंद दाखला (7 दिवस)</option>
+          <option value="विवाह नोंद दाखला (7 दिवस)">विवाह नोंद दाखला (7 दिवस)</option>
+          <option value="दारिद्र्य रेषेखालील असल्याचा दाखला (7 दिवस)">दारिद्र्य रेषेखालील असल्याचा दाखला (7 दिवस)</option>
+          <option value="ग्रामपंचायत येणे बाकी नसल्याचा दाखला (5 दिवस)">ग्रामपंचायत येणे बाकी नसल्याचा दाखला (5 दिवस)</option>
+          <option value="नमुना ८ चा उतारा (5 दिवस)">नमुना ८ चा उतारा (5 दिवस)</option>
+          <option value="निराधार असल्याचा दाखला (20 दिवस)">निराधार असल्याचा दाखला (20 दिवस)</option>
+        </select>
+        <input id="cert-name" placeholder="नाव" required style="width:100%;padding:10px;margin-bottom:8px" />
+        <input id="cert-mobile" placeholder="मोबाईल" required style="width:100%;padding:10px;margin-bottom:8px" />
+        <input id="cert-address" placeholder="वॉर्ड / पत्ता" required style="width:100%;padding:10px;margin-bottom:8px" />
+        <input type="url" id="cert-doc-link" placeholder="Google Drive / DigiLocker कागदपत्र लिंक (ऐच्छिक)" style="width:100%;padding:10px;margin-bottom:8px" />
+        <textarea id="cert-purpose" placeholder="उद्देश / कार्यालयात सादर करायची कागदपत्रे" required style="width:100%;padding:10px;margin-bottom:8px"></textarea>
+        <button type="submit" id="cert-submit-btn" class="btn">अर्ज पाठवा व पावती मिळवा</button>
+        <div id="cert-status" style="margin-top:8px;font-size:13px"></div>
+      </form>
+      <div id="cert-receipt" class="receipt">
+        <div class="receipt-head"><div style="display:flex;gap:10px;align-items:center"><img id="cr-logo" class="receipt-logo" alt="Logo" /><div><h3 style="margin:0;color:var(--brand)">प्रमाणपत्र अर्ज पावती</h3><small>gpdhawri.in</small></div></div><img id="cr-qr" class="receipt-qr" alt="QR" /></div>
+        <div class="receipt-row"><span>टोकन</span><strong id="cr-token"></strong></div>
+        <div class="receipt-row"><span>दिनांक</span><span id="cr-date"></span></div>
+        <div class="receipt-row"><span>सेवा</span><strong id="cr-service"></strong></div>
+        <div class="receipt-row"><span>नाव</span><span id="cr-name"></span></div>
+        <div class="receipt-row"><span>मोबाईल</span><span id="cr-mobile"></span></div>
+        <div class="receipt-row"><span>पत्ता</span><span id="cr-address"></span></div>
+        <div class="receipt-row"><span>कागदपत्र लिंक</span><span id="cr-doc-link"></span></div>
+        <div class="receipt-row"><span>तपशील</span><span id="cr-purpose"></span></div>
+        <div class="receipt-sign"><div class="sign-box"><div class="sign-line">अर्जदाराची सही</div></div><div class="sign-box"><div class="sign-line">शिक्का व स्वाक्षरी</div></div></div>
+        <div class="no-print" style="margin-top:12px"><button type="button" onclick="printReceipt('cert-receipt',true)" class="btn-sec">🖨️ प्रिंट / PDF</button></div>
       </div>
     </section>
-
-    <section id="tab-state-leaders" class="card">
-      <h2>राज्य नेतृत्व</h2>
-      <div class="grid" id="state-leaders-grid"></div>
-    </section>
-
-    <section id="tab-leaders" class="card">
-      <h2>वरिष्ठ अधिकारी मार्गदर्शन</h2>
-      <div class="grid" id="leaders-grid"></div>
-    </section>
-
-    <section id="tab-dashboard" class="card">
-      <h2>माझे गाव, माझी प्रगती डॅशबोर्ड</h2>
-      <div style="margin-bottom:14px">
-        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">
-          <span>समृद्ध पंचायत प्रगती मीटर</span>
-          <span id="meter-text">0%</span>
-        </div>
-        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
-      </div>
-      <div class="grid" id="dashboard-grid"></div>
-    </section>
-
-    <section id="tab-officials" class="card">
-      <h2>पदाधिकारी व कर्मचारी</h2>
-      <div class="grid" id="officials-grid"></div>
-    </section>
-
-    <section id="tab-forms" class="card">
-      <h2>नागरिक सेवा अर्ज (PDF डाउनलोड)</h2>
-      <div class="grid" id="forms-grid"></div>
-    </section>
-
-    <section id="tab-projects" class="card">
-      <h2>विकासकामे</h2>
-      <div class="tabs" id="project-tabs">
-        <button data-filter="all" class="active">सर्व</button>
-        <button data-filter="done">पूर्ण</button>
-        <button data-filter="ongoing">सुरू</button>
-        <button data-filter="planned">प्रस्तावित</button>
-        <button type="button" id="toggle-project-scroll">ऑटो-स्क्रोल: चालू</button>
-      </div>
-      <div class="table-scroll" id="project-scroll-box">
-        <table>
-          <thead><tr><th>कामाचे नाव</th><th>वर्ष</th><th>निधी</th><th>स्थिती</th></tr></thead>
-          <tbody id="projects-body"></tbody>
-        </table>
+    <section id="tab-forms" class="card"><h2>अर्ज (PDF)</h2><div class="grid" id="forms-grid"></div></section>
+    <section id="tab-culture" class="card"><h2>संस्कृती</h2><div class="grid" id="culture-grid"></div></section>
+    <section id="tab-employment" class="card"><h2>रोजगार व कौशल्य</h2><div class="grid" id="employment-grid"></div></section>
+    <section id="tab-education" class="card"><h2>शिक्षण</h2><div class="grid" id="education-grid"></div></section>
+    <section id="tab-environment" class="card"><h2>पर्यावरण</h2><div class="grid" id="environment-grid"></div></section>
+    <section id="tab-gallery" class="card"><div class="tabs"><h2 style="margin:0">गॅलरी</h2><button type="button" id="toggle-photo-scroll">ऑटो-स्क्रोल: चालू</button></div><div class="scroll-box" id="photo-scroll-box"><div class="photo-track" id="photos-track"></div></div><div class="media-grid" id="videos-grid" style="margin-top:14px"></div></section>
+    <section id="tab-social" class="card">
+      <h2>सोशल मीडिया</h2>
+      <div class="grid">
+        <a id="tab-fb-link" class="stat" target="_blank" rel="noopener" style="text-decoration:none;color:var(--brand);font-weight:600">Facebook →</a>
+        <a id="tab-ig-link" class="stat" target="_blank" rel="noopener" style="text-decoration:none;color:var(--brand);font-weight:600">Instagram →</a>
+        <a id="tab-rdd-link" class="stat" target="_blank" rel="noopener" style="text-decoration:none;color:var(--brand);font-weight:600">ग्रामविकास विभाग (RDD) →</a>
       </div>
     </section>
-
-    <section id="tab-notices" class="card">
-      <h2>ग्रामसभा व सूचना</h2>
-      <div id="notices-list"></div>
-      <p style="margin-top:10px"><a id="meeting-link" target="_blank" rel="noopener">ऑनलाइन ग्रामसभा पोर्टल (meetingonline.gov.in) →</a></p>
-    </section>
-
-    <section id="tab-gallery" class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <h2 style="margin:0">फोटो गॅलरी (ऑटो-स्क्रोल)</h2>
-        <button type="button" id="toggle-photo-scroll" class="btn-sec">ऑटो-स्क्रोल: चालू</button>
-      </div>
-      <div class="scroll-box" id="photo-scroll-box">
-        <div class="photo-track" id="photos-track"></div>
-      </div>
-      <h2 style="margin-top:18px">व्हिडिओ गॅलरी</h2>
-      <div class="media-grid" id="videos-grid"></div>
-    </section>
-
-    <section id="tab-rti" class="card">
-      <h2>माहितीचा अधिकार — कलम ४(१)(ब) (१ ते १७)</h2>
-      <table>
-        <thead><tr><th>अ.क्र.</th><th>मुद्दा</th><th>तपशील</th></tr></thead>
-        <tbody id="rti-body"></tbody>
-      </table>
-    </section>
-
-    <section id="tab-tax" class="card">
-      <h2>ऑनलाइन कर भरणा (QR)</h2>
-      <img id="qr-image" alt="QR पेमेंट" style="max-width:220px;border:1px solid var(--line);border-radius:8px" />
-    </section>
-
+    <section id="tab-rti" class="card"><h2>RTI ४(१)(ब)</h2><table><thead><tr><th>अ.क्र.</th><th>मुद्दा</th><th>तपशील</th></tr></thead><tbody id="rti-body"></tbody></table></section>
+    <section id="tab-tax" class="card"><h2>कर भरणा</h2><img id="qr-image" alt="QR" style="max-width:220px" /></section>
     <section id="tab-complaint" class="card">
       <form id="complaint-form" method="POST">
-        <h2>तक्रार / अर्ज नोंदवा</h2>
-        <input type="hidden" name="token_id" id="token-input" />
-        <input name="name" id="c-name" placeholder="नाव" required style="width:100%;padding:10px;margin-bottom:8px" />
-        <input name="mobile" id="c-mobile" placeholder="मोबाईल क्रमांक (ऐच्छिक)" style="width:100%;padding:10px;margin-bottom:8px" />
-        <select name="category" id="c-category" style="width:100%;padding:10px;margin-bottom:8px">
-          <option value="तक्रार">तक्रार</option>
-          <option value="पाणीपुरवठा">पाणीपुरवठा</option>
-          <option value="स्वच्छता व दिवाबत्ती">स्वच्छता व दिवाबत्ती</option>
-          <option value="दाखला / सेवा विनंती">दाखला / सेवा विनंती</option>
-        </select>
-        <textarea name="message" id="c-message" placeholder="तक्रार किंवा विनंती" required style="width:100%;padding:10px;margin-bottom:8px"></textarea>
-        <button type="submit" id="submit-btn" class="btn">पाठवा व पावती मिळवा</button>
+        <h2>तक्रार व फीडबॅक</h2>
+        <input id="c-name" placeholder="नाव" required style="width:100%;padding:10px;margin-bottom:8px" />
+        <input id="c-mobile" placeholder="मोबाईल (ऐच्छिक)" style="width:100%;padding:10px;margin-bottom:8px" />
+        <input type="url" id="c-doc-link" placeholder="पुरावा / Drive लिंक (ऐच्छिक)" style="width:100%;padding:10px;margin-bottom:8px" />
+        <textarea id="c-message" placeholder="तक्रार" required style="width:100%;padding:10px;margin-bottom:8px"></textarea>
+        <button type="submit" id="submit-btn" class="btn">पाठवा</button>
         <div id="form-status" style="margin-top:8px;font-size:13px"></div>
       </form>
-
-      <div id="receipt-box" class="receipt" aria-live="polite">
-        <div class="receipt-head">
-          <div style="display:flex;gap:10px;align-items:center">
-            <img id="r-logo" class="receipt-logo" alt="लोगो" />
-            <div>
-              <h3 style="margin:0 0 4px;color:var(--brand)">तक्रार / अर्ज नोंदणी पावती</h3>
-              <div id="r-gp-title" style="font-size:13px;font-weight:600">ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड</div>
-              <small id="r-gp-meta" style="color:#555">gpdhawri.in | GPDHAVRIBK@GMAIL.COM</small>
-            </div>
-          </div>
-          <img id="r-qr" class="receipt-qr" alt="QR कोड" />
-        </div>
-        <div class="receipt-row"><span>टोकन आयडी</span><strong id="r-token"></strong></div>
-        <div class="receipt-row"><span>दिनांक व वेळ</span><span id="r-date"></span></div>
-        <div class="receipt-row"><span>नागरिकाचे नाव</span><span id="r-name"></span></div>
+      <div id="receipt-box" class="receipt">
+        <div class="receipt-head"><div style="display:flex;gap:10px;align-items:center"><img id="r-logo" class="receipt-logo" alt="Logo" /><div><h3 style="margin:0;color:var(--brand)">तक्रार पावती</h3><small>gpdhawri.in</small></div></div><img id="r-qr" class="receipt-qr" alt="QR" /></div>
+        <div class="receipt-row"><span>टोकन</span><strong id="r-token"></strong></div>
+        <div class="receipt-row"><span>दिनांक</span><span id="r-date"></span></div>
+        <div class="receipt-row"><span>नाव</span><span id="r-name"></span></div>
         <div class="receipt-row"><span>मोबाईल</span><span id="r-mobile"></span></div>
-        <div class="receipt-row"><span>प्रकार</span><span id="r-category"></span></div>
+        <div class="receipt-row"><span>लिंक</span><span id="r-doc-link"></span></div>
         <div class="receipt-row"><span>तपशील</span><span id="r-message"></span></div>
-
-        <div class="receipt-sign">
-          <div class="sign-box"><div class="sign-line">अर्जदाराची सही</div></div>
-          <div class="sign-box"><div class="sign-line">शिक्का व स्वाक्षरी<br /><span style="font-weight:400">ग्रामपंचायत अधिकारी / प्रशासक, ग्रा.पं. धावरी बु.</span></div></div>
-        </div>
-
-        <div class="no-print" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" onclick="window.print()" class="btn-sec">🖨️ प्रिंट / PDF सेव्ह करा</button>
-          <button type="button" id="copy-token-btn" class="btn">टोकन कॉपी करा</button>
-        </div>
-        <small class="no-print" style="display:block;margin-top:8px;color:#555">टीप: ईमेल इनबॉक्समध्ये मेल न दिसल्यास स्पॅम फोल्डर तपासा.</small>
+        <div class="receipt-sign"><div class="sign-box"><div class="sign-line">अर्जदाराची सही</div></div><div class="sign-box"><div class="sign-line">शिक्का व स्वाक्षरी</div></div></div>
+        <div class="no-print" style="margin-top:12px;display:flex;gap:8px"><button type="button" onclick="printReceipt('receipt-box',false)" class="btn-sec">🖨️ प्रिंट / PDF</button><button type="button" id="copy-token-btn" class="btn">टोकन कॉपी</button></div>
       </div>
     </section>
+    <section id="tab-dashboard" class="card"><h2>प्रगती डॅशबोर्ड</h2><div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div><div id="meter-text" style="margin:6px 0 12px"></div><div class="grid" id="dashboard-grid"></div></section>
+    <section id="tab-contact" class="card"><h2>संपर्क व साइटमॅप</h2><div class="info-box"><p id="contact-address"></p><p id="contact-hours"></p><p id="contact-phone"></p><a id="contact-map" target="_blank" rel="noopener">Maps →</a></div><div id="sitemap-links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"></div></section>
   </main>
-
-  <footer>
-    <span>© ग्रामपंचायत धावरी बु. |</span>
-    <a id="fb-link" target="_blank" rel="noopener">Facebook</a>
-  </footer>
-
+  <footer><div id="footer-owner"></div><a id="fb-link" target="_blank" rel="noopener">Facebook</a>|<a id="ig-link" target="_blank" rel="noopener">Instagram</a>|<a id="rdd-link" target="_blank" rel="noopener">RDD</a></footer>
   <script>
-    let allProjects = [];
-    let latestStats = {};
-    let latestDemographics = {};
-    let projectAutoScroll = true;
-    let photoAutoScroll = true;
+    const DEFAULT_FORMSPREE = "https://formspree.io/f/mqpbkkbk";
+    let siteData = {}, allProjects = [], projectAutoScroll = true, photoAutoScroll = true, currentLang = "mr";
+    const pick = (obj, k) => currentLang === "en" ? (obj?.[k + "_en"] || obj?.[k] || "") : (obj?.[k] || obj?.[k + "_en"] || "");
+    const fmt = v => (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) ? "-" : Number(v).toLocaleString(currentLang === "en" ? "en-IN" : "mr-IN");
+    const totalOf = g => !g ? null : (g.total != null && g.total !== "" ? Number(g.total) : [g.male,g.female,g.other].some(x=>x!=null&&x!=="") ? [g.male,g.female,g.other].reduce((a,b)=>a+(Number(b)||0),0) : null);
+    const tokenId = p => { const n = new Date(); return `${p}-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}-${Math.floor(1000+Math.random()*9000)}`; };
 
-    function formatNum(val) {
-      if (val === null || val === undefined || val === "") return "-";
-      const n = Number(val);
-      return Number.isNaN(n) ? "-" : n.toLocaleString("mr-IN");
+    function setImgSafe(id, src) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.onerror = () => { el.style.display = "none"; };
+      if (src) { el.style.display = ""; el.src = src; } else { el.style.display = "none"; }
     }
 
-    function calcRowTotal(group) {
-      if (!group) return null;
-      if (group.total !== null && group.total !== undefined && group.total !== "") {
-        return Number(group.total);
+    function setSocial(id, url) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const clean = (url || "").trim();
+      if (clean && clean !== "#") {
+        el.href = clean;
+        el.style.pointerEvents = "auto";
+        el.style.opacity = "1";
+      } else {
+        el.removeAttribute("href");
+        el.style.pointerEvents = "none";
+        el.style.opacity = "0.55";
       }
-      const parts = [group.male, group.female, group.other].filter(v => v !== null && v !== undefined && v !== "");
-      if (!parts.length) return null;
-      return parts.reduce((sum, v) => sum + (Number(v) || 0), 0);
     }
 
-    function animateCounter(el, target) {
-      if (target === null || target === undefined || target === "") {
-        el.textContent = "-";
+    function renderBudgetPie(budget) {
+      const svg = document.getElementById("budget-pie"), legend = document.getElementById("budget-legend");
+      const palette = ["#0f5132", "#d97706", "#1d4ed8", "#0d9488", "#6d28d9"];
+      const items = (budget?.breakdown || []).filter(x => Number(x.amount) > 0);
+      const sum = items.reduce((a, b) => a + Number(b.amount), 0);
+      if (!sum) {
+        svg.innerHTML = `<circle cx="110" cy="110" r="92" fill="#e9ecef" /><text x="110" y="114" text-anchor="middle" font-size="13" fill="#555">No Data</text>`;
+        legend.innerHTML = `<small>site.json मधील budget.breakdown मध्ये रकमा भरल्यावर पाई चार्ट दिसेल.</small>`;
         return;
       }
-      const end = Number(target) || 0;
-      const startTime = performance.now();
-      const duration = 700;
-      function frame(now) {
-        const p = Math.min((now - startTime) / duration, 1);
-        el.textContent = Math.round(end * p).toLocaleString("mr-IN");
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function renderStats(qs, demo) {
-      const popTotal = calcRowTotal(demo?.population) ?? qs.population;
-      const voterTotal = calcRowTotal(demo?.voters) ?? qs.voters;
-      const items = [
-        ["लोकसंख्या", popTotal], ["मतदार", voterTotal], ["वॉर्ड", qs.wards],
-        ["क्षेत्रफळ (हे.)", qs.area_ha], ["वन क्षेत्र (हे.)", qs.forest_ha], ["साक्षरता %", qs.literacy_pct]
-      ];
-      const statsGrid = document.getElementById("stats-grid");
-      statsGrid.innerHTML = items.map(([lbl], i) =>
-        `<div class="stat"><div class="num" id="stat-${i}">0</div><div>${lbl}</div></div>`
-      ).join("");
-      items.forEach(([, val], i) => animateCounter(document.getElementById(`stat-${i}`), val));
-
-      const pop = demo?.population || {};
-      const vot = demo?.voters || {};
-      const rows = [
-        ["लोकसंख्या", pop.male, pop.female, pop.other, calcRowTotal(pop) ?? qs.population],
-        ["मतदार संख्या", vot.male, vot.female, vot.other, calcRowTotal(vot) ?? qs.voters]
-      ];
-      document.getElementById("demographics-body").innerHTML = rows.map(
-        ([label, m, f, o, t]) =>
-          `<tr><td><strong>${label}</strong></td><td>${formatNum(m)}</td><td>${formatNum(f)}</td><td>${formatNum(o)}</td><td><strong>${formatNum(t)}</strong></td></tr>`
-      ).join("");
-    }
-
-    function switchTab(tabName, updateHash = true, centerTab = false) {
-      const buttons = document.querySelectorAll("#main-tabs .nav-tab");
-      const sections = document.querySelectorAll("main > section.card");
-      const targetSec = document.getElementById(`tab-${tabName}`) || document.getElementById("tab-stats");
-      const activeName = targetSec.id.replace("tab-", "");
-
-      let activeBtn = null;
-      buttons.forEach(b => {
-        const isMatch = b.dataset.tab === activeName;
-        b.classList.toggle("active", isMatch);
-        if (isMatch) activeBtn = b;
+      let angle = -Math.PI / 2, paths = "", leg = "";
+      items.forEach((it, i) => {
+        const val = Number(it.amount), slice = (val / sum) * Math.PI * 2;
+        const x1 = 110 + 92 * Math.cos(angle), y1 = 110 + 92 * Math.sin(angle);
+        angle += slice;
+        const x2 = 110 + 92 * Math.cos(angle), y2 = 110 + 92 * Math.sin(angle);
+        const large = slice > Math.PI ? 1 : 0, color = palette[i % palette.length];
+        paths += `<path d="M110,110 L${x1},${y1} A92,92 0 ${large},1 ${x2},${y2} Z" fill="${color}" stroke="#fff" stroke-width="2" />`;
+        leg += `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><span>${pick(it,"category")} — ₹${fmt(val)} (${((val/sum)*100).toFixed(1)}%)</span></div>`;
       });
-      sections.forEach(s => s.classList.toggle("active", s === targetSec));
-
-      if (updateHash) history.replaceState(null, "", `#${activeName}`);
-      if (centerTab && activeBtn && window.innerWidth < 769) {
-        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-      if (activeName === "stats") renderStats(latestStats, latestDemographics);
+      svg.innerHTML = paths; legend.innerHTML = leg;
     }
 
-    function renderProjects(filter = "all") {
-      const statusLabels = { done: "पूर्ण", ongoing: "सुरू", planned: "प्रस्तावित" };
-      const rows = allProjects.filter(p => filter === "all" || p.status === filter);
-      const html = rows.map(p =>
-        `<tr><td>${p.title||""}</td><td>${p.year||""}</td><td>${p.fund||""}</td><td>${statusLabels[p.status] || p.status || ""}</td></tr>`
-      ).join("");
-      const tbody = document.getElementById("projects-body");
-      tbody.innerHTML = rows.length > 3 && projectAutoScroll ? html + html : html;
+    function renderAll() {
+      const d = siteData; if (!d.meta) return;
+      document.title = pick(d.meta, "title");
+      document.getElementById("site-heading").textContent = pick(d.meta, "title");
+      document.getElementById("site-slogan").textContent = pick(d.meta, "slogan");
+      document.getElementById("site-meta").textContent = `${d.meta.domain||""} | ${d.meta.email||""} | ${d.meta.phone||""}`;
+      document.getElementById("ownership-bar").textContent = `${pick(d.meta,"title")} | ${d.meta.domain||""}`;
+      document.getElementById("footer-owner").textContent = `© ${pick(d.meta,"title")} | ${d.meta.office_address||""}`;
+      document.getElementById("ticker-box").textContent = `${currentLang==="en"?"Thought":"सुविचार"}: ${pick(d.ticker,"suvichar")} || ${currentLang==="en"?"Notice":"सूचना"}: ${pick(d.ticker,"notice")}`;
+      document.querySelectorAll("#main-tabs .nav-tab").forEach(b => { b.textContent = currentLang==="en" ? b.dataset.en : b.dataset.mr; });
+      document.getElementById("lang-toggle").textContent = currentLang==="en" ? "मराठी" : "English";
+
+      const qs = d.quick_stats || {}, demo = d.demographics || {};
+      const stats = [["Population", totalOf(demo.population)??qs.population], ["Households", qs.households], ["Voters", totalOf(demo.voters)??qs.voters], ["Wards", qs.wards], ["Area (ha)", qs.area_ha], ["Literacy %", qs.literacy_pct]];
+      document.getElementById("stats-grid").innerHTML = stats.map(([l,v])=>`<div class="stat"><div class="num">${fmt(v)}</div><div>${l}</div></div>`).join("");
+      document.getElementById("demographics-body").innerHTML = [["Population", demo.population], ["Voters", demo.voters]].map(([l,g])=>`<tr><td><strong>${l}</strong></td><td>${fmt(g?.male)}</td><td>${fmt(g?.female)}</td><td>${fmt(g?.other)}</td><td><strong>${fmt(totalOf(g))}</strong></td></tr>`).join("");
+
+      document.getElementById("about-history").textContent = pick(d.about,"history");
+      document.getElementById("about-vision").textContent = pick(d.about,"vision");
+      document.getElementById("emergency-body").innerHTML = (d.about?.emergency_contacts||[]).map(c=>`<tr><td>${pick(c,"service")}</td><td><strong>${c.phone||""}</strong></td></tr>`).join("");
+      document.getElementById("officials-grid").innerHTML = (d.officials||[]).map(o=>`<div class="stat"><img src="${o.photo||""}" onerror="this.style.display='none'" style="width:72px;height:72px;border-radius:50%;object-fit:cover" /><div><strong>${o.name||""}</strong></div><div>${pick(o,"role")}</div><small>${o.ward||""}</small></div>`).join("");
+      const leaderHtml = list => (list||[]).map(l=>`<div class="leader-card"><img src="${l.photo||""}" onerror="this.style.display='none'" /><div><strong>${pick(l,"name")}</strong><div>${pick(l,"role")}</div><small>${pick(l,"office")}</small></div></div>`).join("");
+      document.getElementById("state-leaders-grid").innerHTML = leaderHtml(d.state_leaders);
+      document.getElementById("leaders-grid").innerHTML = leaderHtml(d.senior_leaders);
+
+      allProjects = d.projects || [];
+      renderProjects(document.querySelector("#project-tabs button[data-filter].active")?.dataset.filter || "all");
+      document.getElementById("schemes-body").innerHTML = (d.schemes||[]).map(s=>`<tr><td><strong>${pick(s,"name")}</strong></td><td>${s.level||""}</td><td>${pick(s,"eligibility")}</td></tr>`).join("");
+      document.getElementById("notices-list").innerHTML = (d.notices||[]).map(n=>`<p><strong>${n.date||""} — ${pick(n,"subject")}:</strong> ${pick(n,"details")}</p>`).join("");
+      document.getElementById("infra-grid").innerHTML = (d.infrastructure||[]).map(i=>`<div class="info-box"><strong>${pick(i,"facility")}</strong><p>${pick(i,"details")}</p></div>`).join("");
+
+      const b = d.budget || {};
+      document.getElementById("budget-summary").innerHTML = `<div class="stat"><div class="num">${b.year||"-"}</div><div>Year</div></div><div class="stat"><div class="num">₹${fmt(b.total_income)}</div><div>Income</div></div><div class="stat"><div class="num">₹${fmt(b.total_expense)}</div><div>Expense</div></div>`;
+      renderBudgetPie(b);
+      document.getElementById("budget-body").innerHTML = (b.breakdown||[]).map(x=>`<tr><td>${pick(x,"category")}</td><td>₹${fmt(x.amount)}</td></tr>`).join("");
+
+      document.getElementById("rts-body").innerHTML = (d.citizen_services_rts||[]).map(s=>`<tr><td>${s.sr_no||""}</td><td><strong>${pick(s,"service_name")}</strong></td><td>${s.timeline_days||""}</td><td>${pick(s,"designated_officer")}</td><td>${pick(s,"docs_required")}</td><td>${pick(s,"notes")}</td></tr>`).join("");
+      document.getElementById("forms-grid").innerHTML = (d.forms_pdf||[]).map(f=>`<a href="${f.url||"#"}" target="_blank" rel="noopener" class="stat" style="text-decoration:none;color:var(--brand);font-weight:600">📄 ${f.title||""}</a>`).join("");
+      document.getElementById("culture-grid").innerHTML = (d.culture_identity||[]).map(c=>`<div class="info-box"><strong>${pick(c,"title")}</strong><p>${pick(c,"description")}</p></div>`).join("");
+      document.getElementById("employment-grid").innerHTML = (d.employment_skills||[]).map(e=>`<div class="info-box"><small>${e.category||""}</small><div><strong>${e.title||""}</strong></div><p>${e.contact||""}</p></div>`).join("");
+      document.getElementById("education-grid").innerHTML = (d.education_youth||[]).map(e=>`<div class="info-box"><strong>${pick(e,"title")}</strong><p>${pick(e,"details")}</p></div>`).join("");
+      document.getElementById("environment-grid").innerHTML = (d.environment_agri||[]).map(e=>`<div class="info-box"><strong>${pick(e,"initiative")}</strong><p>${pick(e,"status")}</p></div>`).join("");
+      document.getElementById("rti-body").innerHTML = (d.rti_4_1_b||[]).map(r=>`<tr><td>${r.item_no||""}</td><td>${pick(r,"title")}</td><td>${pick(r,"value")}</td></tr>`).join("");
+
+      const db = d.village_progress_dashboard || {}, pct = Math.max(0, Math.min(100, Number(db.score_pct)||0));
+      document.getElementById("meter-fill").style.width = `${pct}%`;
+      document.getElementById("meter-text").textContent = `${pct}% (${pick(db,"status_label")})`;
+      document.getElementById("dashboard-grid").innerHTML = (db.indicators||[]).map(i=>`<div class="stat" style="text-align:left"><div style="display:flex;justify-content:space-between"><strong>${pick(i,"label")}</strong><span>${i.value||""}</span></div><div class="mini-bar"><div class="mini-fill" style="width:${Math.max(0,Math.min(100,Number(i.progress_pct)||0))}%"></div></div></div>`).join("");
+
+      document.getElementById("contact-address").textContent = d.meta.office_address || "";
+      document.getElementById("contact-hours").textContent = d.meta.office_hours || "";
+      document.getElementById("contact-phone").textContent = d.meta.phone || "";
+      document.getElementById("contact-map").href = d.meta.map_url || "#";
+      document.getElementById("weather-link").href = d.meta.weather_url || "#";
+      document.getElementById("meeting-link").href = d.meta.meetingonline_url || "#";
+      setSocial("fb-link", d.meta.facebook_url);
+      setSocial("ig-link", d.meta.instagram_url);
+      setSocial("rdd-link", d.meta.rdd_social_url);
+      setSocial("tab-fb-link", d.meta.facebook_url);
+      setSocial("tab-ig-link", d.meta.instagram_url);
+      setSocial("tab-rdd-link", d.meta.rdd_social_url);
+      const emb = d.header?.emblem_logo || "", qr = d.header?.qr_image || "";
+      setImgSafe("emblem-logo", emb); setImgSafe("campaign-logo", d.header?.campaign_logo || "");
+      setImgSafe("r-logo", emb); setImgSafe("cr-logo", emb);
+      setImgSafe("qr-image", qr); setImgSafe("r-qr", qr); setImgSafe("cr-qr", qr);
+      const act = (d.meta.formspree_url || "").trim() || DEFAULT_FORMSPREE;
+      document.getElementById("cert-form").action = act; document.getElementById("complaint-form").action = act;
+
+      const photos = d.gallery?.photos || [], track = document.getElementById("photos-track");
+      const cards = photos.map(g=>`<figure class="photo-item"><img loading="lazy" src="${g.src||""}" onerror="this.style.display='none'" /><figcaption>${g.caption||""}</figcaption></figure>`).join("");
+      track.innerHTML = photos.length > 2 && photoAutoScroll ? cards + cards : (cards || "फोटो नाहीत.");
+      document.getElementById("videos-grid").innerHTML = (d.gallery?.videos||[]).map(v=>`<figure style="margin:0"><video controls src="${v.src||v.url||""}"></video><figcaption>${v.caption||""}</figcaption></figure>`).join("");
+      document.getElementById("sitemap-links").innerHTML = Array.from(document.querySelectorAll("#main-tabs .nav-tab")).map(b=>`<button type="button" class="btn-sec" style="min-height:32px;padding:4px 9px" onclick="switchTab('${b.dataset.tab}')">${b.textContent}</button>`).join("");
+    }
+
+    function formatProjectStatus(status) {
+      const map = currentLang === "en"
+        ? { done: "Done", ongoing: "Ongoing", planned: "Planned" }
+        : { done: "पूर्ण", ongoing: "सुरू", planned: "प्रस्तावित" };
+      return map[status] || status || "";
+    }
+
+    function renderProjects(filter="all") {
+      const rows = allProjects.filter(p => filter==="all" || p.status===filter);
+      const html = rows.map(p=>`<tr><td>${pick(p,"title")}</td><td>${p.year||""}</td><td>${p.fund||""}</td><td>${formatProjectStatus(p.status)}</td></tr>`).join("");
+      document.getElementById("projects-body").innerHTML = rows.length>3 && projectAutoScroll ? html+html : html;
       const box = document.getElementById("project-scroll-box");
-      box.classList.toggle("manual-scroll", !projectAutoScroll || rows.length <= 3);
+      box.classList.toggle("manual-scroll", !projectAutoScroll || rows.length<=3);
       box.classList.toggle("paused", !projectAutoScroll);
     }
 
-    function renderPhotos(photos) {
-      const list = photos || [];
-      const track = document.getElementById("photos-track");
-      if (!list.length) {
-        track.innerHTML = `<p style="margin:0">फोटो उपलब्ध नाहीत.</p>`;
-        return;
-      }
-      const cards = list.map(g => {
-        const fname = (g.src || "").split("/").pop();
-        const label = g.caption ? `${g.caption} (${fname})` : fname;
-        return `<figure class="photo-item"><img loading="lazy" src="${g.src||""}" alt="${label}" /><figcaption>${label}</figcaption></figure>`;
-      }).join("");
-      track.innerHTML = list.length > 2 && photoAutoScroll ? cards + cards : cards;
-      document.getElementById("photo-scroll-box").classList.toggle("paused", !photoAutoScroll);
+    function switchTab(name) {
+      const sec = document.getElementById(`tab-${name}`) || document.getElementById("tab-stats");
+      const id = sec.id.replace("tab-","");
+      document.querySelectorAll("#main-tabs .nav-tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===id));
+      document.querySelectorAll("main > section.card").forEach(s=>s.classList.toggle("active", s===sec));
+      history.replaceState(null, "", `#${id}`);
     }
 
-    function generateTokenId() {
-      const now = new Date();
-      const ymd = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}`;
-      const rnd = Math.floor(1000 + Math.random() * 9000);
-      return `DHV-${ymd}-${rnd}`;
+    function printReceipt(id, isCert) {
+      document.querySelectorAll(".receipt").forEach(e=>e.classList.remove("printing"));
+      document.getElementById(id)?.classList.add("printing");
+      document.body.classList.toggle("print-cert", Boolean(isCert));
+      window.print();
+      setTimeout(()=>{ document.getElementById(id)?.classList.remove("printing"); document.body.classList.remove("print-cert"); }, 400);
     }
 
-    function renderVideos(videos) {
-      return (videos || []).map(v => {
-        const rawUrl = (v.url || "").trim();
-        const ytMatch = rawUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
-        if (ytMatch) {
-          return `<figure style="margin:0"><iframe src="https://www.youtube.com/embed/${ytMatch[1]}" title="${v.caption||"YouTube Video"}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px" allowfullscreen loading="lazy"></iframe><figcaption>${v.caption||""}</figcaption></figure>`;
-        }
-        if (rawUrl) {
-          return `<div class="video-link-card"><strong>${v.caption||"व्हिडिओ"}</strong><a href="${rawUrl}" target="_blank" rel="noopener">व्हिडिओ उघडा →</a></div>`;
-        }
-        return `<figure style="margin:0"><video controls preload="metadata" src="${v.src||""}"></video><figcaption>${v.caption||""}</figcaption></figure>`;
-      }).join("");
-    }
-
-    async function syncFromCms() {
-      const res = await fetch("./site.json?_=" + Date.now());
-      const d = await res.json();
-
-      document.title = d.meta?.title || "ग्रामपंचायत धावरी बु.";
-      document.getElementById("site-heading").textContent = d.meta?.title || "";
-      document.getElementById("site-meta").textContent = `${d.meta?.domain || ""} | ${d.meta?.email || ""}`;
-      document.getElementById("r-gp-title").textContent = d.meta?.title || "ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड";
-      document.getElementById("r-gp-meta").textContent = `${d.meta?.domain || "gpdhawri.in"} | ${d.meta?.email || "GPDHAVRIBK@GMAIL.COM"}`;
-      const emblemSrc = d.header?.emblem_logo || "";
-      document.getElementById("emblem-logo").src = emblemSrc;
-      document.getElementById("r-logo").src = emblemSrc || d.header?.campaign_logo || "";
-      document.getElementById("campaign-logo").src = d.header?.campaign_logo || "";
-      const qrSrc = d.header?.qr_image || "";
-      document.getElementById("qr-image").src = qrSrc;
-      document.getElementById("r-qr").src = qrSrc;
-      document.getElementById("complaint-form").action = d.meta?.formspree_url || "https://formspree.io/f/mqpbkkbk";
-      document.getElementById("fb-link").href = d.meta?.facebook_url || "#";
-      document.getElementById("meeting-link").href = d.meta?.meetingonline_url || "https://meetingonline.gov.in/";
-      document.getElementById("ticker-box").textContent = `सुविचार: ${d.ticker?.suvichar || ""}  ||  सूचना: ${d.ticker?.notice || ""}`;
-
-      document.getElementById("state-leaders-grid").innerHTML = (d.state_leaders || []).map(l =>
-        `<div class="leader-card"><img src="${l.photo||""}" alt="${l.name||""}" /><div><strong>${l.name||""}</strong><div style="font-size:13px">${l.role||""}</div><small style="color:#555">${l.office||""}</small></div></div>`
-      ).join("");
-
-      document.getElementById("leaders-grid").innerHTML = (d.senior_leaders || []).map(l =>
-        `<div class="leader-card"><img src="${l.photo||""}" alt="${l.name||""}" /><div><strong>${l.name||""}</strong><div style="font-size:13px">${l.role||""}</div><small style="color:#555">${l.office||""}</small></div></div>`
-      ).join("");
-
-      latestStats = d.quick_stats || {};
-      latestDemographics = d.demographics || {};
-      renderStats(latestStats, latestDemographics);
-
-      const db = d.village_progress_dashboard || {};
-      const pct = Math.max(0, Math.min(100, Number(db.score_pct) || 0));
-      document.getElementById("meter-text").textContent = `${pct}% (${db.status_label || ""})`;
-      document.getElementById("meter-fill").style.width = `${pct}%`;
-
-      document.getElementById("dashboard-grid").innerHTML = (db.indicators || []).map(ind => {
-        const bp = Math.max(0, Math.min(100, Number(ind.progress_pct) || 0));
-        return `<div class="stat" style="text-align:left"><div style="display:flex;justify-content:space-between;font-size:14px"><strong>${ind.label||""}</strong><span>${ind.value||""}</span></div><div class="mini-bar"><div class="mini-fill" style="width:${bp}%"></div></div></div>`;
-      }).join("");
-
-      document.getElementById("officials-grid").innerHTML = (d.officials || []).map(o =>
-        `<div class="stat"><img src="${o.photo||""}" alt="${o.name||""}" style="width:72px;height:72px;border-radius:50%;object-fit:cover" /><div><strong>${o.name||""}</strong></div><div>${o.role||""}</div><small>${o.ward||""}</small></div>`
-      ).join("");
-
-      document.getElementById("forms-grid").innerHTML = (d.forms_pdf || []).map(f =>
-        `<a href="${f.url||"#"}" target="_blank" rel="noopener" class="stat" style="text-decoration:none;color:var(--brand);font-weight:600">📄 ${f.title||"अर्ज डाउनलोड करा"}</a>`
-      ).join("");
-
-      allProjects = d.projects || [];
-      renderProjects("all");
-
-      document.getElementById("notices-list").innerHTML = (d.notices || []).map(n =>
-        `<p><strong>${n.date||""} — ${n.subject||""}:</strong> ${n.details||""}</p>`
-      ).join("");
-
-      renderPhotos(d.gallery?.photos);
-      document.getElementById("videos-grid").innerHTML = renderVideos(d.gallery?.videos);
-
-      document.getElementById("rti-body").innerHTML = (d.rti_4_1_b || []).map(r =>
-        `<tr><td>${r.item_no||""}</td><td>${r.title||""}</td><td>${r.value||""}</td></tr>`
-      ).join("");
-    }
-
-    document.getElementById("main-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest(".nav-tab");
-      if (!btn) return;
-      switchTab(btn.dataset.tab, true, true);
+    document.getElementById("main-tabs").addEventListener("click", e => { const b=e.target.closest(".nav-tab"); if(b) switchTab(b.dataset.tab); });
+    document.getElementById("lang-toggle").addEventListener("click", () => { currentLang = currentLang==="mr"?"en":"mr"; renderAll(); });
+    document.getElementById("search-btn").addEventListener("click", () => {
+      const q = document.getElementById("site-search").value.trim().toLowerCase(); if (!q) return;
+      const hits = Array.from(document.querySelectorAll("main > section.card")).filter(s=>s.textContent.toLowerCase().includes(q));
+      document.getElementById("search-list").innerHTML = hits.length ? hits.map(s=>`<p><button type="button" class="btn" onclick="switchTab('${s.id.replace("tab-","")}');document.getElementById('search-results').classList.remove('show')">उघडा</button> ${s.querySelector("h2")?.textContent||""}</p>`).join("") : "<p>काहीही आढळले नाही.</p>";
+      document.getElementById("search-results").classList.add("show");
     });
-
-    document.getElementById("project-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest("button");
-      if (!btn) return;
-      if (btn.id === "toggle-project-scroll") {
-        projectAutoScroll = !projectAutoScroll;
-        btn.textContent = `ऑटो-स्क्रोल: ${projectAutoScroll ? "चालू" : "बंद"}`;
-        const activeFilter = document.querySelector("#project-tabs button[data-filter].active")?.dataset.filter || "all";
-        renderProjects(activeFilter);
-        return;
-      }
-      document.querySelectorAll("#project-tabs button[data-filter]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProjects(btn.dataset.filter);
+    document.getElementById("project-tabs").addEventListener("click", e => {
+      const b=e.target.closest("button"); if(!b) return;
+      if(b.id==="toggle-project-scroll"){ projectAutoScroll=!projectAutoScroll; b.textContent=`ऑटो-स्क्रोल: ${projectAutoScroll?"चालू":"बंद"}`; renderProjects(document.querySelector("#project-tabs button[data-filter].active")?.dataset.filter||"all"); return; }
+      document.querySelectorAll("#project-tabs button[data-filter]").forEach(x=>x.classList.remove("active")); b.classList.add("active"); renderProjects(b.dataset.filter);
     });
+    document.getElementById("toggle-photo-scroll").addEventListener("click", e => { photoAutoScroll=!photoAutoScroll; e.target.textContent=`ऑटो-स्क्रोल: ${photoAutoScroll?"चालू":"बंद"}`; document.getElementById("photo-scroll-box").classList.toggle("paused",!photoAutoScroll); renderAll(); });
 
-    document.getElementById("toggle-photo-scroll").addEventListener("click", (e) => {
-      photoAutoScroll = !photoAutoScroll;
-      e.target.textContent = `ऑटो-स्क्रोल: ${photoAutoScroll ? "चालू" : "बंद"}`;
-      document.getElementById("photo-scroll-box").classList.toggle("paused", !photoAutoScroll);
-    });
-
-    const complaintForm = document.getElementById("complaint-form");
-    complaintForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("submit-btn");
-      const statusEl = document.getElementById("form-status");
-      const tokenId = generateTokenId();
-      document.getElementById("token-input").value = tokenId;
-
-      const payload = {
-        token_id: tokenId,
-        name: document.getElementById("c-name").value.trim(),
-        mobile: document.getElementById("c-mobile").value.trim() || "-",
-        category: document.getElementById("c-category").value,
-        message: document.getElementById("c-message").value.trim()
-      };
-
-      btn.disabled = true;
-      btn.textContent = "पाठवत आहे...";
-      statusEl.textContent = "";
-
+    async function sendForm(url, payload, onOk, statusId, btnId, label) {
+      const targetUrl = (url || "").trim() || DEFAULT_FORMSPREE;
+      const btn = document.getElementById(btnId), st = document.getElementById(statusId);
+      btn.disabled = true; btn.textContent = "पाठवत आहे...";
       try {
-        const actionUrl = complaintForm.action || "https://formspree.io/f/mqpbkkbk";
-        const res = await fetch(actionUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error("submit_failed");
+        const res = await fetch(targetUrl, { method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload) });
+        if (!res.ok) throw new Error();
+        onOk(); st.style.color="#0f5132"; st.textContent=`टोकन: ${payload.token_id}`;
+      } catch { st.style.color="#b02a37"; st.textContent="अडचण आली."; }
+      finally { btn.disabled=false; btn.textContent=label; }
+    }
 
-        const nowStr = new Date().toLocaleString("mr-IN");
-        document.getElementById("r-token").textContent = tokenId;
-        document.getElementById("r-date").textContent = nowStr;
-        document.getElementById("r-name").textContent = payload.name;
-        document.getElementById("r-mobile").textContent = payload.mobile;
-        document.getElementById("r-category").textContent = payload.category;
-        document.getElementById("r-message").textContent = payload.message;
-        document.getElementById("receipt-box").classList.add("show");
+    document.getElementById("cert-form").addEventListener("submit", e => {
+      e.preventDefault(); const tok = tokenId("CERT"), docLink = document.getElementById("cert-doc-link").value.trim() || "कार्यालयात मूळ पडताळणी";
+      const payload = { type:"CERT", token_id:tok, service:document.getElementById("cert-service").value, name:document.getElementById("cert-name").value.trim(), mobile:document.getElementById("cert-mobile").value.trim(), address:document.getElementById("cert-address").value.trim(), doc_link:docLink, purpose:document.getElementById("cert-purpose").value.trim() };
+      sendForm(e.target.action, payload, () => {
+        document.getElementById("cr-token").textContent=tok; document.getElementById("cr-date").textContent=new Date().toLocaleString("mr-IN");
+        document.getElementById("cr-service").textContent=payload.service; document.getElementById("cr-name").textContent=payload.name;
+        document.getElementById("cr-mobile").textContent=payload.mobile; document.getElementById("cr-address").textContent=payload.address;
+        document.getElementById("cr-doc-link").textContent=docLink; document.getElementById("cr-purpose").textContent=payload.purpose;
+        document.getElementById("cert-receipt").classList.add("show"); e.target.reset();
+      }, "cert-status", "cert-submit-btn", "अर्ज पाठवा व पावती मिळवा");
+    });
 
-        statusEl.style.color = "#0f5132";
-        statusEl.textContent = `तक्रार नोंदवली गेली. टोकन: ${tokenId}`;
-        complaintForm.reset();
-      } catch (err) {
-        statusEl.style.color = "#b02a37";
-        statusEl.textContent = "सबमिट करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "पाठवा व पावती मिळवा";
-      }
+    document.getElementById("complaint-form").addEventListener("submit", e => {
+      e.preventDefault(); const tok = tokenId("DHV"), docLink = document.getElementById("c-doc-link").value.trim() || "-";
+      const payload = { type:"GRIEVANCE", token_id:tok, name:document.getElementById("c-name").value.trim(), mobile:document.getElementById("c-mobile").value.trim()||"-", doc_link:docLink, message:document.getElementById("c-message").value.trim() };
+      sendForm(e.target.action, payload, () => {
+        document.getElementById("r-token").textContent=tok; document.getElementById("r-date").textContent=new Date().toLocaleString("mr-IN");
+        document.getElementById("r-name").textContent=payload.name; document.getElementById("r-mobile").textContent=payload.mobile;
+        document.getElementById("r-doc-link").textContent=docLink; document.getElementById("r-message").textContent=payload.message;
+        document.getElementById("receipt-box").classList.add("show"); e.target.reset();
+      }, "form-status", "submit-btn", "पाठवा");
     });
 
     document.getElementById("copy-token-btn").addEventListener("click", async () => {
-      const token = document.getElementById("r-token").textContent;
-      if (!token) return;
-      try { await navigator.clipboard.writeText(token); } catch (_) {}
-      document.getElementById("copy-token-btn").textContent = "कॉपी झाले!";
+      const btn = document.getElementById("copy-token-btn");
+      const tok = document.getElementById("r-token").textContent;
+      if (!tok) return;
+      try { await navigator.clipboard.writeText(tok); } catch {}
+      btn.textContent = currentLang === "en" ? "Copied!" : "कॉपी झाले!";
+      setTimeout(() => { btn.textContent = currentLang === "en" ? "Copy Token" : "टोकन कॉपी"; }, 2000);
     });
 
-    const initialHash = (location.hash || "").replace("#", "");
-    if (initialHash) switchTab(initialHash, false, true);
-    syncFromCms();
+    fetch("./site.json?_=" + Date.now()).then(r=>r.json()).then(d=>{ siteData=d; renderAll(); const h=(location.hash||"").replace("#",""); if(h) switchTab(h); });
   </script>
 </body>
 </html>
