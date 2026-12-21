@@ -4,260 +4,215 @@ media:
 
 content:
   - name: site_data
-    label: वेबसाइट माहिती (site.json)
+    label: Website Data (site.json)
     path: site.json
-    type: json
+    type: file
+    format: json
     fields:
       - name: meta
-        label: मेटा व मालकी हक्क माहिती
+        label: Meta & Ownership
         type: object
         fields:
-          - { name: title, label: शीर्षक (मराठी), type: string }
-          - { name: title_en, label: शीर्षक (English), type: string }
-          - { name: slogan, label: घोषवाक्य (मराठी), type: string }
-          - { name: slogan_en, label: घोषवाक्य (English), type: string }
-          - { name: domain, label: डोमेन, type: string }
-          - { name: email, label: ईमेल, type: string }
-          - { name: phone, label: संपर्क क्रमांक, type: string }
-          - { name: office_address, label: कार्यालय पत्ता, type: string }
-          - { name: office_hours, label: कामकाजाची वेळ, type: string }
-          - { name: map_url, label: Google Maps लिंक, type: string }
-          - { name: weather_url, label: हवामान लिंक, type: string }
-          - { name: formspree_url, label: Formspree URL, type: string }
-          - { name: facebook_url, label: Facebook लिंक, type: string }
-          - { name: instagram_url, label: Instagram लिंक, type: string }
-          - { name: rdd_social_url, label: ग्रामविकास विभाग (RDD) लिंक, type: string }
-          - { name: meetingonline_url, label: ग्रामसभा पोर्टल लिंक, type: string }
+          - name: title
+            label: Title (MR)
+            type: string
+          - name: title_en
+            label: Title (EN)
+            type: string
+          - name: slogan
+            label: Slogan (MR)
+            type: string
+          - name: slogan_en
+            label: Slogan (EN)
+            type: string
+          - name: domain
+            label: Domain
+            type: string
+          - name: email
+            label: Email
+            type: string
+          - name: phone
+            label: Phone
+            type: string
+          - name: office_address
+            label: Office Address
+            type: string
+          - name: office_hours
+            label: Office Hours
+            type: string
+          - name: map_url
+            label: Google Maps URL
+            type: string
+          - name: weather_url
+            label: Weather URL
+            type: string
+          - name: formspree_url
+            label: Formspree URL
+            type: string
+          - name: facebook_url
+            label: Facebook URL
+            type: string
+          - name: instagram_url
+            label: Instagram URL
+            type: string
+          - name: rdd_social_url
+            label: RDD URL
+            type: string
+          - name: meetingonline_url
+            label: Gram Sabha Portal URL
+            type: string
       - name: header
-        label: हेडर व लोगो
+        label: Header & Logos
         type: object
         fields:
-          - { name: emblem_logo, label: राज्य चिन्ह, type: image }
-          - { name: campaign_logo, label: अभियान लोगो, type: image }
-          - { name: qr_image, label: QR पेमेंट इमेज, type: image }
-      - name: state_leaders
-        label: राज्य नेतृत्व
-        type: list
-        fields:
-          - { name: name, label: नाव, type: string }
-          - { name: name_en, label: Name (EN), type: string }
-          - { name: role, label: पद, type: string }
-          - { name: role_en, label: Role (EN), type: string }
-          - { name: office, label: कार्यालय, type: string }
-          - { name: office_en, label: Office (EN), type: string }
-          - { name: photo, label: फोटो, type: image }
-      - name: senior_leaders
-        label: वरिष्ठ अधिकारी
-        type: list
-        fields:
-          - { name: name, label: नाव, type: string }
-          - { name: name_en, label: Name (EN), type: string }
-          - { name: role, label: पद, type: string }
-          - { name: role_en, label: Role (EN), type: string }
-          - { name: office, label: कार्यालय, type: string }
-          - { name: office_en, label: Office (EN), type: string }
-          - { name: photo, label: फोटो, type: image }
+          - name: emblem_logo
+            label: Emblem Logo
+            type: image
+          - name: campaign_logo
+            label: Campaign Logo
+            type: image
+          - name: qr_image
+            label: Payment QR
+            type: image
       - name: ticker
-        label: सुविचार व सूचना पट्टी
+        label: Ticker & Notice
         type: object
         fields:
-          - { name: suvichar, label: आजचा सुविचार (MR), type: string }
-          - { name: suvichar_en, label: Thought (EN), type: string }
-          - { name: notice, label: ताजी सूचना (MR), type: string }
-          - { name: notice_en, label: Notice (EN), type: string }
+          - name: suvichar
+            label: Suvichar (MR)
+            type: string
+          - name: suvichar_en
+            label: Suvichar (EN)
+            type: string
+          - name: notice
+            label: Notice (MR)
+            type: string
+          - name: notice_en
+            label: Notice (EN)
+            type: string
       - name: quick_stats
-        label: गावाची झलक (एकूण आकडे)
-        type: object
-        fields:
-          - { name: population, label: लोकसंख्या (एकूण), type: number }
-          - { name: households, label: घरसंख्या, type: number }
-          - { name: voters, label: मतदार (एकूण), type: number }
-          - { name: wards, label: प्रभाग / वॉर्ड संख्या, type: number }
-          - { name: area_ha, label: क्षेत्रफळ (हेक्टर), type: number }
-          - { name: forest_ha, label: वन क्षेत्र (हेक्टर), type: number }
-          - { name: literacy_pct, label: साक्षरता (%), type: number }
-      - name: demographics
-        label: लोकसंख्या व मतदार विभागणी
+        label: Quick Stats
         type: object
         fields:
           - name: population
-            label: लोकसंख्या विभागणी
-            type: object
-            fields:
-              - { name: male, label: पुरुष, type: number }
-              - { name: female, label: स्त्री, type: number }
-              - { name: other, label: इतर, type: number }
-              - { name: total, label: एकूण, type: number }
+            label: Population
+            type: number
+          - name: households
+            label: Households
+            type: number
           - name: voters
-            label: मतदार विभागणी
-            type: object
-            fields:
-              - { name: male, label: पुरुष मतदार, type: number }
-              - { name: female, label: स्त्री मतदार, type: number }
-              - { name: other, label: इतर मतदार, type: number }
-              - { name: total, label: एकूण मतदार, type: number }
-      - name: about
-        label: ग्रामपंचायतीबद्दल व आपत्कालीन संपर्क
-        type: object
-        fields:
-          - { name: history, label: इतिहास (MR), type: text }
-          - { name: history_en, label: History (EN), type: text }
-          - { name: vision, label: दृष्टीकोन (MR), type: text }
-          - { name: vision_en, label: Vision (EN), type: text }
-          - name: emergency_contacts
-            label: आपत्कालीन संपर्क
-            type: list
-            fields:
-              - { name: service, label: सेवा (MR), type: string }
-              - { name: service_en, label: Service (EN), type: string }
-              - { name: phone, label: फोन, type: string }
-      - name: village_progress_dashboard
-        label: माझे गाव, माझी प्रगती डॅशबोर्ड
-        type: object
-        fields:
-          - { name: score_pct, label: प्रगती %, type: number }
-          - { name: status_label, label: स्तर (MR), type: string }
-          - { name: status_label_en, label: Status (EN), type: string }
-          - name: indicators
-            label: निर्देशक
-            type: list
-            fields:
-              - { name: label, label: नाव (MR), type: string }
-              - { name: label_en, label: Label (EN), type: string }
-              - { name: value, label: मूल्य, type: string }
-              - { name: progress_pct, label: बार %, type: number }
-      - name: officials
-        label: पदाधिकारी व कर्मचारी
-        type: list
-        fields:
-          - { name: name, label: नाव, type: string }
-          - { name: role, label: पद (MR), type: string }
-          - { name: role_en, label: Role (EN), type: string }
-          - { name: ward, label: वॉर्ड, type: string }
-          - { name: photo, label: फोटो, type: image }
-      - name: schemes
-        label: योजना आणि लाभार्थी माहिती
-        type: list
-        fields:
-          - { name: name, label: योजना (MR), type: string }
-          - { name: name_en, label: Scheme (EN), type: string }
-          - { name: level, label: स्तर, type: string }
-          - { name: eligibility, label: पात्रता (MR), type: string }
-          - { name: eligibility_en, label: Eligibility (EN), type: string }
-      - name: infrastructure
-        label: ग्राम पायाभूत सुविधा
-        type: list
-        fields:
-          - { name: facility, label: सुविधा (MR), type: string }
-          - { name: facility_en, label: Facility (EN), type: string }
-          - { name: details, label: तपशील (MR), type: string }
-          - { name: details_en, label: Details (EN), type: string }
+            label: Voters
+            type: number
+          - name: wards
+            label: Wards
+            type: number
+          - name: area_ha
+            label: Area (ha)
+            type: number
+          - name: forest_ha
+            label: Forest (ha)
+            type: number
+          - name: literacy_pct
+            label: Literacy (%)
+            type: number
       - name: budget
-        label: अर्थसंकल्प आणि पारदर्शकता
+        label: Budget
         type: object
         fields:
-          - { name: year, label: आर्थिक वर्ष, type: string }
-          - { name: total_income, label: एकूण उत्पन्न (₹), type: number }
-          - { name: total_expense, label: एकूण खर्च (₹), type: number }
+          - name: year
+            label: Financial Year
+            type: string
+          - name: total_income
+            label: Total Income
+            type: number
+          - name: total_expense
+            label: Total Expense
+            type: number
           - name: breakdown
-            label: खर्च विभागणी (Pie Chart)
-            type: list
+            label: Breakdown
+            type: object
+            list: true
             fields:
-              - { name: category, label: विभाग (MR), type: string }
-              - { name: category_en, label: Category (EN), type: string }
-              - { name: amount, label: रक्कम (₹), type: number }
-      - name: culture_identity
-        label: ओळख आणि संस्कृती
-        type: list
-        fields:
-          - { name: title, label: शीर्षक (MR), type: string }
-          - { name: title_en, label: Title (EN), type: string }
-          - { name: description, label: माहिती (MR), type: text }
-          - { name: description_en, label: Info (EN), type: text }
-      - name: employment_skills
-        label: रोजगार, कौशल्य व टॅलेंट डायरेक्टरी
-        type: list
-        fields:
-          - { name: category, label: प्रकार, type: string }
-          - { name: title, label: नाव, type: string }
-          - { name: contact, label: संपर्क, type: string }
-      - name: education_youth
-        label: शिक्षण व युवक
-        type: list
-        fields:
-          - { name: title, label: शीर्षक (MR), type: string }
-          - { name: title_en, label: Title (EN), type: string }
-          - { name: details, label: तपशील (MR), type: string }
-          - { name: details_en, label: Details (EN), type: string }
-      - name: environment_agri
-        label: पर्यावरण व कृषी
-        type: list
-        fields:
-          - { name: initiative, label: उपक्रम (MR), type: string }
-          - { name: initiative_en, label: Initiative (EN), type: string }
-          - { name: status, label: स्थिती (MR), type: string }
-          - { name: status_en, label: Status (EN), type: string }
-      - name: citizen_services_rts
-        label: लोकसेवा हक्क अधिनियम (RTS)
-        type: list
-        fields:
-          - { name: sr_no, label: अ.क्र., type: string }
-          - { name: service_name, label: सेवा (MR), type: string }
-          - { name: service_name_en, label: Service (EN), type: string }
-          - { name: timeline_days, label: कालमर्यादा, type: string }
-          - { name: designated_officer, label: अधिकारी (MR), type: string }
-          - { name: designated_officer_en, label: Officer (EN), type: string }
-          - { name: docs_required, label: कागदपत्रे (MR), type: string }
-          - { name: docs_required_en, label: Docs (EN), type: string }
-          - { name: notes, label: नोंद (MR), type: string }
-          - { name: notes_en, label: Notes (EN), type: string }
-      - name: forms_pdf
-        label: नागरिक सेवा अर्ज (PDF)
-        type: list
-        fields:
-          - { name: title, label: नाव, type: string }
-          - { name: url, label: PDF फाइल, type: file }
+              - name: category
+                label: Category (MR)
+                type: string
+              - name: category_en
+                label: Category (EN)
+                type: string
+              - name: amount
+                label: Amount
+                type: number
       - name: projects
-        label: विकासकामे
-        type: list
+        label: Projects
+        type: object
+        list: true
         fields:
-          - { name: title, label: काम (MR), type: string }
-          - { name: title_en, label: Project (EN), type: string }
-          - { name: year, label: वर्ष, type: string }
-          - { name: fund, label: निधी, type: string }
-          - { name: status, label: स्थिती, type: select, options: { values: [done, ongoing, planned] } }
+          - name: title
+            label: Title (MR)
+            type: string
+          - name: title_en
+            label: Title (EN)
+            type: string
+          - name: year
+            label: Year
+            type: string
+          - name: fund
+            label: Fund
+            type: string
+          - name: status
+            label: Status
+            type: select
+            options:
+              values:
+                - done
+                - ongoing
+                - planned
       - name: notices
-        label: घोषणा व सूचना
-        type: list
+        label: Notices
+        type: object
+        list: true
         fields:
-          - { name: date, label: तारीख, type: string }
-          - { name: subject, label: विषय (MR), type: string }
-          - { name: subject_en, label: Subject (EN), type: string }
-          - { name: details, label: तपशील (MR), type: string }
-          - { name: details_en, label: Details (EN), type: string }
+          - name: date
+            label: Date
+            type: string
+          - name: subject
+            label: Subject (MR)
+            type: string
+          - name: subject_en
+            label: Subject (EN)
+            type: string
+          - name: details
+            label: Details (MR)
+            type: string
+          - name: details_en
+            label: Details (EN)
+            type: string
       - name: gallery
-        label: फोटो व व्हिडिओ गॅलरी
+        label: Gallery
         type: object
         fields:
           - name: photos
-            label: फोटो
-            type: list
+            label: Photos
+            type: object
+            list: true
             fields:
-              - { name: src, label: फोटो, type: image }
-              - { name: caption, label: वर्णन, type: string }
+              - name: src
+                label: Photo
+                type: image
+              - name: caption
+                label: Caption
+                type: string
           - name: videos
-            label: व्हिडिओ
-            type: list
+            label: Videos
+            type: object
+            list: true
             fields:
-              - { name: src, label: फाइल, type: file }
-              - { name: url, label: लिंक, type: string }
-              - { name: caption, label: वर्णन, type: string }
-      - name: rti_4_1_b
-        label: RTI ४(१)(ब)
-        type: list
-        fields:
-          - { name: item_no, label: अ.क्र., type: string }
-          - { name: title, label: मुद्दा (MR), type: string }
-          - { name: title_en, label: Topic (EN), type: string }
-          - { name: value, label: तपशील (MR), type: string }
-          - { name: value_en, label: Details (EN), type: string }
+              - name: src
+                label: Video File
+                type: file
+              - name: url
+                label: Video URL
+                type: string
+              - name: caption
+                label: Caption
+                type: string
