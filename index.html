@@ -74,6 +74,7 @@
     .btn-sec{min-height:42px;background:#1b2430;color:#fff;border:0;padding:9px 14px;border-radius:6px;cursor:pointer;font-size:13px}
     footer{background:#1b2430;color:#fff;padding:18px 20px;margin-top:24px;text-align:center;font-size:13.5px}
     footer a{color:#ffd166;text-decoration:none;margin:0 8px}
+    #visitor-trace{margin-top:6px;font-size:12.5px;color:#cbd5e1}
     @media print{body *{visibility:hidden} body.print-cert #cert-receipt,body.print-cert #cert-receipt *,body:not(.print-cert) #receipt-box,body:not(.print-cert) #receipt-box *{visibility:visible} .receipt.printing{display:block!important;position:fixed;left:0;top:0;width:100%;border:2px solid #000;background:#fff;padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact} .no-print{display:none!important}}
   </style>
 </head>
@@ -227,7 +228,11 @@
     <section id="tab-dashboard" class="card"><h2>प्रगती डॅशबोर्ड</h2><div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div><div id="meter-text" style="margin:6px 0 12px"></div><div class="grid" id="dashboard-grid"></div></section>
     <section id="tab-contact" class="card"><h2>संपर्क व साइटमॅप</h2><div class="info-box"><p id="contact-address"></p><p id="contact-hours"></p><p id="contact-phone"></p><a id="contact-map" target="_blank" rel="noopener">Maps →</a></div><div id="sitemap-links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"></div></section>
   </main>
-  <footer><div id="footer-owner"></div><a id="fb-link" target="_blank" rel="noopener">Facebook</a>|<a id="ig-link" target="_blank" rel="noopener">Instagram</a>|<a id="rdd-link" target="_blank" rel="noopener">RDD</a></footer>
+  <footer>
+    <div id="footer-owner"></div>
+    <a id="fb-link" target="_blank" rel="noopener">Facebook</a>|<a id="ig-link" target="_blank" rel="noopener">Instagram</a>|<a id="rdd-link" target="_blank" rel="noopener">RDD</a>
+    <div id="visitor-trace"></div>
+  </footer>
   <script>
     const DEFAULT_FORMSPREE = "https://formspree.io/f/mqpbkkbk";
     let siteData = {}, allProjects = [], projectAutoScroll = true, photoAutoScroll = true, currentLang = "mr";
@@ -235,6 +240,22 @@
     const fmt = v => (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) ? "-" : Number(v).toLocaleString(currentLang === "en" ? "en-IN" : "mr-IN");
     const totalOf = g => !g ? null : (g.total != null && g.total !== "" ? Number(g.total) : [g.male,g.female,g.other].some(x=>x!=null&&x!=="") ? [g.male,g.female,g.other].reduce((a,b)=>a+(Number(b)||0),0) : null);
     const tokenId = p => { const n = new Date(); return `${p}-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}-${Math.floor(1000+Math.random()*9000)}`; };
+
+    function renderFooterTrace() {
+      const key = "gpdhawri_visitor_trace";
+      let trace = "";
+      try {
+        trace = localStorage.getItem(key) || "";
+        if (!trace) {
+          trace = tokenId("VIS");
+          localStorage.setItem(key, trace);
+        }
+      } catch {
+        trace = tokenId("VIS");
+      }
+      const el = document.getElementById("visitor-trace");
+      if (el) el.textContent = currentLang === "en" ? `Visitor Trace No.: ${trace}` : `अभ्यागत क्रमांक: ${trace}`;
+    }
 
     function setImgSafe(id, src) {
       const el = document.getElementById(id);
@@ -354,6 +375,7 @@
       track.innerHTML = photos.length > 2 && photoAutoScroll ? cards + cards : (cards || "फोटो नाहीत.");
       document.getElementById("videos-grid").innerHTML = (d.gallery?.videos||[]).map(v=>`<figure style="margin:0"><video controls src="${v.src||v.url||""}"></video><figcaption>${v.caption||""}</figcaption></figure>`).join("");
       document.getElementById("sitemap-links").innerHTML = Array.from(document.querySelectorAll("#main-tabs .nav-tab")).map(b=>`<button type="button" class="btn-sec" style="min-height:32px;padding:4px 9px" onclick="switchTab('${b.dataset.tab}')">${b.textContent}</button>`).join("");
+      renderFooterTrace();
     }
 
     function formatProjectStatus(status) {
@@ -447,6 +469,7 @@
       setTimeout(() => { btn.textContent = currentLang === "en" ? "Copy Token" : "टोकन कॉपी"; }, 2000);
     });
 
+    renderFooterTrace();
     fetch("./site.json?_=" + Date.now()).then(r=>r.json()).then(d=>{ siteData=d; renderAll(); const h=(location.hash||"").replace("#",""); if(h) switchTab(h); });
   </script>
 </body>
