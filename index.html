@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">ग्रामपंचायत धावरी बु. | ता. भोकर, जि. नांदेड</title>
+    <title>ग्रामपंचायत धावरी बु. | ता. भोकर, जि. नांदेड</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -17,14 +17,16 @@
             --border: #cbd5e1;
         }
 
-        *, *::before, *::after {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             background-color: var(--light-bg);
@@ -32,7 +34,9 @@
             line-height: 1.6;
         }
 
-        img { cursor: pointer; }
+        img {
+            cursor: pointer;
+        }
 
         mark.search-highlight {
             background-color: #fef08a;
@@ -60,7 +64,9 @@
             margin-right: 15px;
         }
 
-        .top-links a:hover { color: var(--white); }
+        .top-links a:hover {
+            color: var(--white);
+        }
 
         .lang-search {
             display: flex;
@@ -91,7 +97,9 @@
             font-size: 0.82rem;
         }
 
-        .clear-btn:hover { background-color: #334155; }
+        .clear-btn:hover {
+            background-color: #334155;
+        }
 
         .search-box {
             padding: 5px 10px;
@@ -122,22 +130,29 @@
             gap: 15px;
         }
 
-        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
 
-        .emblem-logo {
+        .emblem-box {
             width: 64px;
             height: 64px;
-            object-fit: contain;
             border-radius: 50%;
             border: 2px solid var(--primary);
-            background: #fff;
-            padding: 3px;
+            overflow: hidden;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
             flex-shrink: 0;
         }
 
-        .campaign-logo {
-            height: 64px;
-            width: auto;
+        .emblem-box img {
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
 
@@ -197,8 +212,19 @@
             margin-bottom: 4px;
         }
 
-        .top-leader-title { font-size: 0.73rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
-        .top-leader-sub { font-size: 0.66rem; color: #475569; line-height: 1.15; margin-top: 1px; }
+        .top-leader-title {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .top-leader-sub {
+            font-size: 0.66rem;
+            color: #475569;
+            line-height: 1.15;
+            margin-top: 1px;
+        }
 
         @media(max-width: 768px) {
             header { justify-content: center; text-align: center; }
@@ -232,7 +258,9 @@
             transition: background 0.3s;
         }
 
-        nav ul li a:hover { background-color: var(--secondary); }
+        nav ul li a:hover {
+            background-color: var(--secondary);
+        }
 
         .ticker-wrap {
             background-color: #e2e8f0;
@@ -253,7 +281,11 @@
             white-space: nowrap;
         }
 
-        marquee { font-size: 0.9rem; font-weight: 500; color: #0f172a; }
+        marquee {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #0f172a;
+        }
 
         .hero {
             position: relative;
@@ -309,7 +341,12 @@
             background-color: var(--green-dark);
         }
 
-        .gp-hero-caption { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: #ffffff; }
+        .gp-hero-caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
 
         .container { max-width: 1280px; margin: 0 auto; padding: 30px 5%; }
 
@@ -379,7 +416,6 @@
 
         .stat-card h3 { font-size: 1.8rem; color: var(--secondary); margin-bottom: 5px; }
         .stat-card p { font-size: 0.9rem; font-weight: 600; color: #475569; }
-
         .auto-scroll-track .gallery-card { width: 290px; flex-shrink: 0; }
 
         .gallery-card {
@@ -435,40 +471,14 @@
         tr:nth-child(even) { background-color: #f8fafc; }
 
         details.rti-dropdown { width: 100%; }
-        summary.rti-summary {
-            list-style: none;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            color: var(--primary);
-            font-size: 1.15rem;
-            font-weight: 700;
-            padding: 4px 0;
-            user-select: none;
-        }
+        summary.rti-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--primary); font-size: 1.15rem; font-weight: 700; padding: 4px 0; user-select: none; }
         summary.rti-summary::-webkit-details-marker { display: none; }
         .rti-summary-sub { display: block; font-size: 0.85rem; font-weight: 500; color: #475569; margin-top: 2px; }
-        .rti-toggle-pill { background-color: var(--primary); color: var(--white); font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+        .rti-toggle-pill { background-color: var(--primary); color: var(--white); font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 20px; white-space: nowrap; transition: background-color 0.2s; }
         details.rti-dropdown[open] .rti-toggle-pill { background-color: var(--secondary); }
         .rti-dropdown-body { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
 
-        .rti-meta-bar {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
+        .rti-meta-bar { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .rti-note { font-size: 0.85rem; color: #475569; margin-top: 10px; background: #fffbeb; border: 1px solid #fde68a; padding: 10px 14px; border-radius: 6px; }
 
         .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
@@ -490,21 +500,669 @@
 
         .token-receipt { margin-top: 16px; padding: 16px; border-radius: 8px; background-color: #f0fdf4; border: 2px solid #22c55e; color: #0f172a; }
         .token-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px dashed #86efac; padding-bottom: 10px; margin-bottom: 10px; }
-        .token-badge { background-color: var(--green-dark); color: #ffffff; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.92rem; }
+        .token-badge { background-color: var(--green-dark); color: #ffffff; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.92rem; letter-spacing: 0.4px; }
         .token-row { margin-bottom: 6px; font-size: 0.9rem; }
         .token-status { margin-top: 10px; font-size: 0.84rem; color: #166534; font-weight: 600; }
         .token-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 
         @media print {
             body.printing-token * { visibility: hidden; }
-            body.printing-token #tokenSummaryCard, body.printing-token #tokenSummaryCard * { visibility: visible; }
+            body.printing-token #tokenSummaryCard,
+            body.printing-token #tokenSummaryCard * { visibility: visible; }
             body.printing-token #tokenSummaryCard { position: fixed; left: 0; top: 0; width: 100%; margin: 0; border: 2px solid #0f172a; background: #ffffff; }
             body.printing-token .token-actions { display: none !important; }
+
             body.printing-rti * { visibility: hidden; }
-            body.printing-rti #rti-4-1-b, body.printing-rti #rti-4-1-b * { visibility: visible; }
+            body.printing-rti #rti-4-1-b,
+            body.printing-rti #rti-4-1-b * { visibility: visible; }
             body.printing-rti #rti-4-1-b { position: static; width: 100%; box-shadow: none; border: none; }
         }
 
         .lightbox-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 9999; align-items: center; justify-content: center; padding: 20px; flex-direction: column; }
         .lightbox-modal.open { display: flex; }
-        .lightbox-modal img { max-width: 92vw; max-height:
+        .lightbox-modal img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 8px; border: 3px solid var(--white); background: #ffffff; cursor: default; }
+        .lightbox-caption { color: #ffffff; margin-top: 12px; font-size: 1rem; font-weight: 600; text-align: center; max-width: 90vw; }
+        .lightbox-close { position: fixed; top: 18px; right: 24px; background: #c0392b; color: #ffffff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; line-height: 1; cursor: pointer; font-weight: bold; }
+
+        footer { background-color: #0f172a; color: #cbd5e1; padding: 40px 5% 20px; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        footer h4 { color: var(--white); margin-bottom: 15px; border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px; }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 8px; font-size: 0.9rem; }
+        footer ul li a { color: #cbd5e1; text-decoration: none; }
+        footer ul li a:hover { color: var(--secondary); }
+        .copyright { text-align: center; border-top: 1px solid #334155; padding-top: 20px; font-size: 0.85rem; }
+        .visitor-trace-footer { margin-top: 8px; font-size: 0.82rem; color: #94a3b8; font-weight: 600; }
+
+        .hidden { display: none !important; }
+        .search-hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="photoLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="बंद करा">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+
+    <div class="top-bar">
+        <div class="top-links">
+            <a href="https://rdd.maharashtra.gov.in/" target="_blank" rel="noopener">महाराष्ट्र शासन - ग्राम विकास विभाग</a>
+            <a href="https://egramswaraj.gov.in/" target="_blank" rel="noopener">eGramSwaraj</a>
+            <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" rel="noopener">आपले सरकार (RTS)</a>
+        </div>
+        <div class="lang-search">
+            <input type="text" id="searchInput" class="search-box" placeholder="वेबसाइटवर शोधा... / Search..." onkeyup="searchWebsite()" oninput="searchWebsite()">
+            <button class="clear-btn" onclick="clearSearch()" id="clearSearchBtn">Clear</button>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">English</button>
+        </div>
+    </div>
+
+    <div id="searchStatus" class="search-status-bar"></div>
+
+    <header>
+        <div class="brand">
+            <div class="emblem-box">
+                <img id="emblemImg" src="/assets/media/ashoka.jpeg" alt="महाराष्ट्र शासन राजचिन्ह">
+            </div>
+            <div class="brand-text">
+                <h1 class="lang-mr">ग्रामपंचायत धावरी बु.</h1>
+                <h1 class="lang-en hidden">Gram Panchayat Dhawari Bk.</h1>
+                <p class="lang-mr">ता. भोकर, जि. नांदेड, महाराष्ट्र - ४३१८०१</p>
+                <p class="lang-en hidden">Tal. Bhokar, Dist. Nanded, Maharashtra - 431801</p>
+                <span class="abhiyan-tag lang-mr">मुख्यमंत्री समृद्ध पंचायतराज अभियान</span>
+                <span class="abhiyan-tag lang-en hidden">Mukhyamantri Samruddha Panchayat Raj Abhiyan</span>
+            </div>
+        </div>
+
+        <div class="header-leaders">
+            <div class="top-leader-box">
+                <img src="/assets/media/cm.jpeg" alt="मा. मुख्यमंत्री, महाराष्ट्र राज्य">
+                <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="/assets/media/dycm.jpeg" alt="मा. उपमुख्यमंत्री, महाराष्ट्र राज्य">
+                <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="/assets/media/gramvikas.jpeg" alt="मा. ग्रामविकास मंत्री, महाराष्ट्र राज्य">
+                <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home" class="lang-mr">मुख्यपृष्ठ</a><a href="#home" class="lang-en hidden">Home</a></li>
+            <li><a href="#about" class="lang-mr">ग्रामपंचायतीबद्दल</a><a href="#about" class="lang-en hidden">About GP</a></li>
+            <li><a href="#gallery" class="lang-mr">उपक्रम व सभा फोटो</a><a href="#gallery" class="lang-en hidden">Events & Sabha Photos</a></li>
+            <li><a href="#dashboard" class="lang-mr">प्रगती डॅशबोर्ड</a><a href="#dashboard" class="lang-en hidden">Progress Dashboard</a></li>
+            <li><a href="#projects" class="lang-mr">विकास कामे</a><a href="#projects" class="lang-en hidden">Projects</a></li>
+            <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
+            <li><a href="#notices" class="lang-mr">ग्रामसभा व सूचना</a><a href="#notices" class="lang-en hidden">Notices</a></li>
+            <li><a href="#finance" class="lang-mr">अर्थसंकल्प व पारदर्शकता</a><a href="#finance" class="lang-en hidden">Budget & Finance</a></li>
+            <li><a href="#rti-4-1-b" class="rti-trigger lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="rti-trigger lang-en hidden">RTI 4(1)(b)</a></li>
+            <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-en hidden">Citizen Services</a></li>
+            <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-en hidden">Environment & Agri</a></li>
+            <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-en hidden">Grievance & Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="ticker-wrap">
+        <span class="ticker-title lang-mr">ताज्या सूचना</span>
+        <span class="ticker-title lang-en hidden">Latest Alerts</span>
+        <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+            <span id="ticker-mr" class="lang-mr">• मुख्यमंत्री समृद्ध पंचायतराज अभियानांतर्गत ग्रामपंचायत धावरी बु. डिजिटल उपक्रम • घरपट्टी व पाणीपट्टी वेळेवर भरून गावाच्या विकासात सहकार्य करावे • आगामी ग्रामसभा व विकास आराखडा सूचना फलकावर उपलब्ध • जन्म-मृत्यू व विवाह नोंदणीसाठी ऑनलाइन अर्ज सुविधा उपलब्ध.</span>
+            <span id="ticker-en" class="lang-en hidden">• Gram Panchayat Dhawari Bk. Digital Initiative under Mukhyamantri Samruddha Panchayat Raj Abhiyan • Pay Property & Water Tax on time to support village development • Upcoming Gram Sabha & GPDP notices available • Online certificates via Aaple Sarkar.</span>
+        </marquee>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-inner">
+            <div>
+                <h2 class="lang-mr">ग्रामपंचायत धावरी बु. मध्ये आपले सहर्ष स्वागत आहे!</h2>
+                <h2 class="lang-en hidden">Welcome to Gram Panchayat Dhawari Bk.!</h2>
+                <p class="lang-mr">"स्मार्ट व्हिलेज, एम्पावर्ड पीपल" — पारदर्शक कारभार, शाश्वत विकास आणि लोकसहभागातून समृद्ध गावाची निर्मिती.</p>
+                <p class="lang-en hidden">"Smart Village, Empowered People" — Building a prosperous village through transparent governance, sustainable development, and citizen participation.</p>
+                <div class="suvichar-box">
+                    <strong class="lang-mr">आजचा सुविचार:</strong><strong class="lang-en hidden">Thought of the Day:</strong>
+                    <span class="lang-mr">"स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख."</span>
+                    <span class="lang-en hidden">"Clean Village, Beautiful Village — The true identity of our progress."</span>
+                </div>
+                <div>
+                    <a href="#gallery" class="btn" style="background-color: #ffffff; color: var(--green-dark); margin-right: 8px;">
+                        🖼️ <span class="lang-mr">उपक्रम व सभा फोटो पहा</span><span class="lang-en hidden">View Events & Sabha Photos</span>
+                    </a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener" class="btn btn-accent">
+                        🌤️ <span class="lang-mr">आजचे हवामान (IMD / भोकर-नांदेड)</span><span class="lang-en hidden">Live Weather (IMD / Bhokar-Nanded)</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="gp-hero-card">
+                <img src="/assets/media/gpoffice.jpeg" alt="ग्रामपंचायत कार्यालय धावरी बु.">
+                <div class="gp-hero-caption lang-mr">ग्रामपंचायत कार्यालय, धावरी बु. (ता. भोकर, जि. नांदेड)</div>
+                <div class="gp-hero-caption lang-en hidden">Gram Panchayat Office, Dhawari Bk. (Tal. Bhokar, Dist. Nanded)</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">
+            <span class="lang-mr">गाव एक दृष्टिक्षेपात (त्वरित माहिती)</span>
+            <span class="lang-en hidden">Village at a Glance (Quick Facts)</span>
+            <div class="scroll-controls-group">
+                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', -220)" title="डावीकडे सरकवा">◀</button>
+                <button type="button" class="scroll-control-btn" id="btn-stats" onclick="toggleAutoScroll('statsTrack', 'btn-stats')">⏸ थांबवा</button>
+                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', 220)" title="उजवीकडे सरकवा">▶</button>
+                <select class="scroll-speed-select" onchange="setAutoScrollSpeed('statsTrack', this.value)" aria-label="स्क्रोल वेग">
+                    <option value="0.35">वेग: धीमा</option>
+                    <option value="0.7" selected>वेग: मध्यम</option>
+                    <option value="1.3">वेग: जलद</option>
+                </select>
+            </div>
+        </h2>
+        <div class="auto-scroll-wrapper" id="statsWrapper">
+            <div class="auto-scroll-track" id="statsTrack">
+                <div class="stat-card"><h3>१,०३६+</h3><p class="lang-mr">एकूण लोकसंख्या</p><p class="lang-en hidden">Total Population</p></div>
+                <div class="stat-card"><h3>३२५+</h3><p class="lang-mr">एकूण घरसंख्या</p><p class="lang-en hidden">Total Households</p></div>
+                <div class="stat-card"><h3>७८.५%</h3><p class="lang-mr">साक्षरता दर</p><p class="lang-en hidden">Literacy Rate</p></div>
+                <div class="stat-card"><h3>०३</h3><p class="lang-mr">एकूण प्रभाग (वॉर्ड)</p><p class="lang-en hidden">Total Wards</p></div>
+                <div class="stat-card"><h3>८०%</h3><p class="lang-mr">हर घर नळजोडणी</p><p class="lang-en hidden">Tap Water Coverage</p></div>
+                <div class="stat-card"><h3>ODF+</h3><p class="lang-mr">स्वच्छता दर्जा</p><p class="lang-en hidden">Sanitation Status</p></div>
+            </div>
+        </div>
+
+        <section id="gallery" class="card" style="margin-bottom: 35px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ विविध उपक्रम व सभा छायाचित्रे</h3>
+                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Gram Sabha & Village Activities Gallery</h3>
+                <div class="scroll-controls-group">
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -310)" title="डावीकडे सरकवा">◀</button>
+                    <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 310)" title="उजवीकडे सरकवा">▶</button>
+                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)" aria-label="स्क्रोल वेग">
+                        <option value="0.35">वेग: धीमा</option>
+                        <option value="0.7" selected>वेग: मध्यम</option>
+                        <option value="1.3">वेग: जलद</option>
+                    </select>
+                </div>
+            </div>
+            <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
+                <div class="auto-scroll-track" id="galleryTrack">
+                    <div class="gallery-card"><img src="/assets/media/MANDIR.jpeg" alt="मंदिर व गाव परिसर धावरी बु."><div class="gallery-body"><h4>ग्रामसभा व गाव परिसर</h4><p>ग्रामस्थांच्या उपस्थितीत विकास आराखडा व ठराव चर्चा.</p></div></div>
+                    <div class="gallery-card"><img src="/assets/media/gpoffice.jpeg" alt="ग्रामपंचायत कार्यालय धावरी बु."><div class="gallery-body"><h4>ग्रामपंचायत कार्यालय</h4><p>नागरिक सेवा व प्रशासकीय कामकाज केंद्र.</p></div></div>
+                    <div class="gallery-card"><img src="/assets/media/plantation.jpeg" alt="वृक्षारोपण उपक्रम धावरी बु."><div class="gallery-body"><h4>हरित धावरी बु. वृक्षारोपण</h4><p>सार्वजनिक जागा व रस्ता दुतर्फा वृक्षलागवड मोहीम.</p></div></div>
+                    <div class="gallery-card"><img src="/assets/media/vikas.jpeg" alt="विकास कामे पाहणी धावरी बु."><div class="gallery-body"><h4>पायाभूत सुविधा व विकास कामे</h4><p>सिमेंट काँक्रीट (CC) रस्ता, पाणीपुरवठा व इतर कामे.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">📊 डॅशबोर्ड: "माझे गाव, माझी प्रगती" (समृद्ध पंचायत प्रगती मीटर)</h3>
+            <h3 class="lang-en hidden">📊 Dashboard: "My Village, My Progress" (Progress Meter)</h3>
+            <div class="grid-2" style="margin-bottom: 0;">
+                <div>
+                    <div class="progress-item"><div class="progress-label"><span>हर घर जल (नळजोडणी कव्हरेज)</span><span>८०%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>घरगुती वीजपुरवठा व सौर पथदिवे</span><span>९५%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div></div>
+                </div>
+                <div>
+                    <div class="progress-item"><div class="progress-label"><span>१५ वा / १६ वा वित्त आयोग निधी विनियोग</span><span>९२%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>तक्रार निवारण दर</span><span>९६%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 96%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>हरित धावरी बु. वृक्षारोपण उद्दिष्ट</span><span>८८%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title"><span class="lang-mr">२. ग्रामपंचायतीबद्दल व पदाधिकारी रचना</span><span class="lang-en hidden">2. About GP & Leadership</span></h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>गावाची ओळख व ध्येय</h3>
+                    <p><strong>धावरी बु.</strong> हे नांदेड जिल्ह्यातील भोकर तालुक्यातील एक प्रगतशील व कृषिप्रधान गाव आहे.</p><br>
+                    <p><strong>कार्यालय वेळ:</strong> सकाळी १०:०० ते सायं. ५:४५ (सोमवार ते शनिवार)</p>
+                    <p><strong>पत्ता:</strong> ग्रामपंचायत कार्यालय, धावरी बु., ता. भोकर, जि. नांदेड - ४३१८०१</p>
+                    <p><strong>ई-मेल:</strong> GPDHAVRIBK@GMAIL.COM</p>
+                </div>
+                <div class="card">
+                    <h3>आपले पदाधिकारी व प्रशासन</h3>
+                    <ul>
+                        <li><strong>प्रशासक:</strong> श्री बालाजी शेषराव सूर्यवंशी (मो. ९४२२८७४०३४)<br><img src="/assets/media/prashask.jpeg" alt="प्रशासक" style="width:150px;height:150px;object-fit:cover;border-radius:8px;margin-top:6px;"></li>
+                        <li><strong>ग्रामपंचायत अधिकारी:</strong> श्री. तुळशीदास विठ्ठलराव वनसागर (मो. ७३८५९४८१४२)<br><img src="/assets/media/sachiv.jpeg" alt="ग्रामपंचायत अधिकारी" style="width:150px;height:150px;object-fit:cover;border-radius:8px;margin-top:6px;"></li>
+                        <li><strong>ग्रामविकास कक्ष:</strong> धावरी बु.<br><img src="/assets/media/gramvikas.jpeg" alt="ग्रामविकास" style="width:150px;height:150px;object-fit:cover;border-radius:8px;margin-top:6px;"></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>आपत्कालीन व महत्त्वाचे संपर्क</h3>
+                    <ul>
+                        <li><strong>पोलीस स्टेशन (भोकर):</strong> ११२ / ०२४६७-२२२२३३</li>
+                        <li><strong>रुग्णवाहिका सेवा:</strong> १०८ / १०२</li>
+                        <li><strong>महावितरण तक्रार:</strong> १९१२</li>
+                        <li><strong>अग्निशमन दल:</strong> १०१</li>
+                        <li><strong>आपत्ती व्यवस्थापन (नांदेड):</strong> १०७७</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">
+                <span>३. प्रमुख विकास कामे व उपक्रम</span>
+                <div class="scroll-controls-group">
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', -346)">◀</button>
+                    <button type="button" class="scroll-control-btn" id="btn-projects" onclick="toggleAutoScroll('projectsTrack', 'btn-projects')">⏸ थांबवा</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', 346)">▶</button>
+                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('projectsTrack', this.value)">
+                        <option value="0.35">वेग: धीमा</option>
+                        <option value="0.7" selected>वेग: मध्यम</option>
+                        <option value="1.3">वेग: जलद</option>
+                    </select>
+                </div>
+            </h2>
+            <div class="auto-scroll-wrapper" id="projectsWrapper">
+                <div class="auto-scroll-track" id="projectsTrack">
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#१ • २०२५-२६</span><span class="badge badge-done">पूर्ण</span></div><h4>अंतर्गत सिमेंट काँक्रीट (CC) रस्ता व पाणीपुरवठा कामे</h4><div class="project-scroll-meta">१५ वा वित्त आयोग / ग्रामनिधी</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#२ • २०२६-२७</span><span class="badge badge-ongoing">सुरू</span></div><h4>सौर हायमास्ट व LED पथदिवे बसविणे</h4><div class="project-scroll-meta">१६ वा वित्त आयोग</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#३ • २०२६-२७</span><span class="badge badge-planned">प्रस्तावित</span></div><h4>डिजिटल वर्गखोली व CCTV प्रकल्प</h4><div class="project-scroll-meta">समृद्ध पंचायतराज अभियान</div></div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table id="projectsTable">
+                    <thead><tr><th>अ.क्र.</th><th>कामाचे नाव</th><th>योजना / निधी</th><th>वर्ष</th><th>स्थिती</th></tr></thead>
+                    <tbody>
+                        <tr><td>१</td><td>अंतर्गत सिमेंट काँक्रीट (CC) रस्ता व पाणीपुरवठा कामे</td><td>१५ वा वित्त आयोग / ग्रामनिधी</td><td>२०२०-२६</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>२</td><td>सौर हायमास्ट व LED पथदिवे बसविणे</td><td>१६ वा वित्त आयोग</td><td>२०२६-२७</td><td><span class="badge badge-ongoing">सुरू</span></td></tr>
+                        <tr><td>३</td><td>डिजिटल वर्गखोली व CCTV प्रकल्प</td><td>समृद्ध पंचायतराज अभियान</td><td>२०२६-२७</td><td><span class="badge badge-planned">प्रस्तावित</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <section id="schemes" class="card">
+                <h3>४. शासकीय योजना व लाभार्थी माहिती</h3>
+                <ul>
+                    <li><strong>प्रधानमंत्री आवास योजना (ग्रामीण):</strong> <a href="https://pmayg.dord.gov.in/" target="_blank" rel="noopener">[अधिकृत संकेतस्थळ]</a></li>
+                    <li><strong>स्वच्छ भारत मिशन (ग्रामीण):</strong> <a href="https://swachhbharatmission.ddws.gov.in/" target="_blank" rel="noopener">[अधिकृत संकेतस्थळ]</a></li>
+                    <li><strong>पीएम किसान सन्मान निधी:</strong> <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">[पीएम किसान पोर्टल]</a></li>
+                </ul>
+            </section>
+            <section id="notices" class="card">
+                <h3>५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
+                <ul>
+                    <li>📌 <a href="https://meetingonline.gov.in/" target="_blank" rel="noopener">ग्रामसभा सूचना व इतिवृत्त (Meeting Online)</a></li>
+                    <li>📄 <a href="/assets/forms/birthdeathform.pdf" target="_blank" download="birthdeathform.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
+                    <li>📄 <a href="/assets/forms/Residencenocfor.pdf" target="_blank" download="Residencenocfor.pdf">रहिवासी व NOC अर्ज नमुना (PDF)</a></li>
+                    <li>📄 <a href="/assets/forms/8.pdf" target="_blank" download="8.pdf">नमुना नंबर ८ अर्ज (PDF)</a></li>
+                    <li>📄 <a href="/assets/forms/rti.pdf" target="_blank" download="rti.pdf">माहितीचा अधिकार अर्ज (PDF)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <section id="finance" class="card" style="margin-bottom: 35px;">
+            <h3>६. अर्थसंकल्प व आर्थिक पारदर्शकता</h3>
+            <ul>
+                <li>पाणीपुरवठा व स्वच्छता: ३०% | रस्ते व पायाभूत सुविधा: ४०% | शिक्षण, आरोग्य व महिला-बालकल्याण: १५% | प्रशासन: १५%</li>
+            </ul>
+            <a href="https://egramswaraj.gov.in/" target="_blank" rel="noopener" class="btn" style="margin-top: 10px; font-size: 0.85rem;">eGramSwaraj वर लेखा तपशील पहा</a>
+        </section>
+
+        <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
+            <details id="rtiDetails" class="rti-dropdown">
+                <summary class="rti-summary" onclick="updateRtiToggleLabel()">
+                    <div>
+                        <span>७. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</span>
+                        <span class="rti-summary-sub">सविस्तर मुद्दे पाहण्यासाठी येथे क्लिक करा</span>
+                    </div>
+                    <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा / Open</span>
+                </summary>
+                <div class="rti-dropdown-body">
+                    <div class="rti-meta-bar">
+                        <div><strong>ग्रामपंचायत:</strong> धावरी बु., ता. भोकर, जि. नांदेड</div>
+                        <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="printRtiSection()">🖨️ प्रिंट / PDF सेव्ह</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="rtiTable">
+                            <thead><tr><th>अ.क्र.</th><th>विषय</th><th>तपशील</th></tr></thead>
+                            <tbody>
+                                <tr><td>१</td><td>संस्थेचा तपशील</td><td>ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड.</td></tr>
+                                <tr><td>९</td><td>अधिकारी निर्देशिका</td><td>ग्रामपंचायत अधिकारी: श्री. तुळशीदास विठ्ठलराव वनसागर (७३८५९४८१४२).</td></tr>
+                                <tr><td>१६</td><td>जनमाहिती अधिकारी</td><td>श्री. तुळशीदास विठ्ठलराव वनसागर (PIO).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section id="services" class="card" style="margin-bottom: 35px;">
+            <h3>८. नागरिक सेवा व ऑनलाइन कर भरणा</h3>
+            <div class="grid-3" style="margin-bottom: 0;">
+                <div>
+                    <h4>अर्ज (PDF)</h4>
+                    <ul>
+                        <li><a href="/assets/forms/birthdeathform.pdf" target="_blank">जन्म-मृत्यू नोंद अर्ज</a></li>
+                        <li><a href="/assets/forms/Residencenocfor.pdf" target="_blank">रहिवासी / NOC अर्ज</a></li>
+                        <li><a href="/assets/forms/8.pdf" target="_blank">नमुना ८ अर्ज</a></li>
+                        <li><a href="/assets/forms/rti.pdf" target="_blank">RTI अर्ज</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>शासकीय पोर्टल्स</h4>
+                    <ul>
+                        <li><a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" rel="noopener">आपले सरकार</a></li>
+                        <li><a href="https://bhulekh.mahabhumi.gov.in/" target="_blank" rel="noopener">महाभूलेख</a></li>
+                        <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener">MahaDBT</a></li>
+                    </ul>
+                </div>
+                <div style="background:#f8fafc;padding:15px;border-radius:8px;border:1px dashed var(--primary);text-align:center;">
+                    <h4>ऑनलाइन कर भरणा QR</h4>
+                    <img src="/assets/media/qrcode.jpeg" alt="क्यू.आर.कोड" style="width:150px;height:150px;object-fit:cover;border-radius:8px;margin-top:8px;">
+                </div>
+            </div>
+        </section>
+
+        <section id="environment" class="card" style="margin-bottom: 35px;">
+            <h3>९. पर्यावरण व कृषी</h3>
+            <div class="agri-links-wrap">
+                <a href="https://www.msamb.com/" target="_blank" rel="noopener" class="agri-link-btn" style="background:#0b4f6c;">MSAMB बाजारभाव</a>
+                <a href="https://agmarknet.gov.in/" target="_blank" rel="noopener" class="agri-link-btn" style="background:#e67e22;">Agmarknet</a>
+                <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener" class="agri-link-btn" style="background:#0284c7;">IMD हवामान</a>
+            </div>
+        </section>
+
+        <section id="grievance" class="card">
+            <h3>१०. नागरिक तक्रार निवारण व संपर्क</h3>
+            <div class="grid-2" style="margin-bottom: 0;">
+                <div>
+                    <form id="grievanceForm" action="https://formspree.io/f/mqpbkkbk" method="POST" onsubmit="return submitGrievanceWithToken(event)">
+                        <input type="hidden" name="token_id" id="grievanceTokenInput">
+                        <div class="form-group"><label>पूर्ण नाव *</label><input type="text" name="name" id="grievanceName" required></div>
+                        <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" id="grievanceMobile" required></div>
+                        <div class="form-group"><label>प्रकार *</label><select name="category" id="grievanceCategory"><option value="तक्रार">तक्रार नोंदणी</option><option value="सूचना">सूचना / अभिप्राय</option></select></div>
+                        <div class="form-group"><label>तपशील *</label><textarea name="message" id="grievanceMessage" rows="3" required></textarea></div>
+                        <button type="submit" class="btn" id="grievanceSubmitBtn">ऑनलाइन नोंदवा / Submit</button>
+                    </form>
+                    <div id="tokenSummaryCard" class="token-receipt" style="display:none;">
+                        <div class="token-header"><strong>✅ तक्रार नोंदणी पावती</strong><span class="token-badge" id="displayTokenId"></span></div>
+                        <div class="token-row"><strong>दिनांक व वेळ:</strong> <span id="displayTokenTime"></span></div>
+                        <div class="token-row"><strong>नाव:</strong> <span id="displayTokenName"></span></div>
+                        <div class="token-row"><strong>मोबाईल:</strong> <span id="displayTokenMobile"></span></div>
+                        <div class="token-row"><strong>तपशील:</strong> <span id="displayTokenMessage"></span></div>
+                        <div class="token-status" id="displayTokenEmailStatus"></div>
+                        <div class="token-actions">
+                            <button type="button" class="btn" onclick="printTokenReceipt()">🖨️ प्रिंट / PDF</button>
+                            <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 डाउनलोड (.TXT)</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4>संपर्क व सोशल मीडिया</h4>
+                    <p style="margin: 10px 0;">ग्रामपंचायत कार्यालय, धावरी बु., ता. भोकर, जि. नांदेड - ४३१८०१</p>
+                    <p style="margin-top: 8px;">
+                        <a href="https://www.facebook.com/profile.php?id=61596961332778" target="_blank" rel="noopener" class="btn" style="font-size:0.8rem;margin-right:5px;background:#1877f2;">Facebook</a>
+                        <a href="https://www.instagram.com/mahardd" target="_blank" rel="noopener" class="btn" style="font-size:0.8rem;background:#c13584;">Instagram</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div><h4>ग्रामपंचायत धावरी बु.</h4><p style="font-size:0.9rem;">ता. भोकर, जि. नांदेड, महाराष्ट्र.</p></div>
+            <div><h4>साइटमॅप</h4><ul><li><a href="#home">• मुख्यपृष्ठ</a></li><li><a href="#about">• ग्रामपंचायतीबद्दल</a></li><li><a href="#gallery">• गॅलरी</a></li><li><a href="#projects">• विकास कामे</a></li></ul></div>
+            <div><h4>नागरिक विभाग</h4><ul><li><a href="#services">• नागरिक सेवा</a></li><li><a href="#finance">• अर्थसंकल्प</a></li><li><a href="#grievance">• तक्रार</a></li></ul></div>
+            <div><h4>शासकीय लिंक्स</h4><ul><li><a href="https://maharashtra.gov.in/" target="_blank" rel="noopener">• महाराष्ट्र शासन</a></li><li><a href="https://rdd.maharashtra.gov.in/" target="_blank" rel="noopener">• ग्राम विकास विभाग</a></li></ul></div>
+        </div>
+        <div class="copyright">
+            <p>© २०२६ ग्रामपंचायत धावरी बु., ता. भोकर, जि. नांदेड. सर्व हक्क राखीव.</p>
+            <div class="visitor-trace-footer" id="footerVisitorTrace">अभ्यागत क्रमांक: -</div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'mr';
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqpbkkbk';
+        let lastReceiptData = null;
+        const scrollControllers = {};
+
+        function renderVisitorTrace() {
+            const key = 'gpdhawri_visitor_trace';
+            let trace = '';
+            try {
+                trace = localStorage.getItem(key) || '';
+                if (!trace) {
+                    const n = new Date();
+                    trace = `VIS-${n.getFullYear()}${String(n.getMonth() + 1).padStart(2, '0')}${String(n.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
+                    localStorage.setItem(key, trace);
+                }
+            } catch {
+                trace = `VIS-${Date.now().toString().slice(-6)}`;
+            }
+            const el = document.getElementById('footerVisitorTrace');
+            if (el) el.textContent = currentLang === 'en' ? `Visitor Trace No.: ${trace}` : `अभ्यागत क्रमांक: ${trace}`;
+        }
+
+        function initInteractiveAutoScroll(trackId, wrapperId, initialSpeed = 0.7) {
+            const track = document.getElementById(trackId);
+            const wrapper = document.getElementById(wrapperId);
+            if (!track || !wrapper || scrollControllers[trackId]) return;
+            Array.from(track.children).forEach(item => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.classList.add('scroll-clone');
+                track.appendChild(clone);
+            });
+            const state = { track, wrapper, offset: 0, speed: initialSpeed, userPaused: false, hoverPaused: false };
+            wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
+            wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
+            scrollControllers[trackId] = state;
+            function step() {
+                const halfWidth = track.scrollWidth / 2;
+                if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
+                    state.offset += state.speed;
+                    if (state.offset >= halfWidth) state.offset -= halfWidth;
+                    track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+                }
+                requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        function toggleAutoScroll(trackId, btnId) {
+            const state = scrollControllers[trackId];
+            const btn = document.getElementById(btnId);
+            if (!state) return;
+            state.userPaused = !state.userPaused;
+            if (btn) btn.textContent = state.userPaused ? '▶ सुरू करा' : '⏸ थांबवा';
+        }
+
+        function stepAutoScroll(trackId, deltaPx) {
+            const state = scrollControllers[trackId];
+            if (!state) return;
+            const halfWidth = state.track.scrollWidth / 2;
+            if (halfWidth <= 0) return;
+            state.offset = (state.offset + deltaPx) % halfWidth;
+            if (state.offset < 0) state.offset += halfWidth;
+            state.track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+        }
+
+        function setAutoScrollSpeed(trackId, speedVal) {
+            const state = scrollControllers[trackId];
+            if (state) state.speed = parseFloat(speedVal) || 0.7;
+        }
+
+        function updateRtiToggleLabel() {
+            const detailsEl = document.getElementById('rtiDetails');
+            const pillEl = document.getElementById('rtiTogglePill');
+            if (!detailsEl || !pillEl) return;
+            setTimeout(() => {
+                pillEl.textContent = detailsEl.open ? (currentLang === 'mr' ? '▲ बंद करा / Close' : '▲ Close') : (currentLang === 'mr' ? '▼ पहा / Open' : '▼ Open');
+            }, 0);
+        }
+
+        function openRtiDropdownAndScroll() {
+            const detailsEl = document.getElementById('rtiDetails');
+            const sectionEl = document.getElementById('rti-4-1-b');
+            if (detailsEl && !detailsEl.open) { detailsEl.open = true; updateRtiToggleLabel(); }
+            if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function printRtiSection() {
+            const detailsEl = document.getElementById('rtiDetails');
+            if (detailsEl && !detailsEl.open) { detailsEl.open = true; updateRtiToggleLabel(); }
+            document.body.classList.add('printing-rti');
+            window.print();
+            setTimeout(() => document.body.classList.remove('printing-rti'), 300);
+        }
+
+        function generateTokenId() {
+            const n = new Date();
+            return `GPDB-${n.getFullYear()}${String(n.getMonth() + 1).padStart(2, '0')}${String(n.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+
+        function printTokenReceipt() {
+            document.body.classList.add('printing-token');
+            window.print();
+            setTimeout(() => document.body.classList.remove('printing-token'), 300);
+        }
+
+        function downloadTokenReceipt() {
+            if (!lastReceiptData) return;
+            const content = `Token: ${lastReceiptData.tokenId}\nDate: ${lastReceiptData.time}\nName: ${lastReceiptData.name}\nMobile: ${lastReceiptData.mobile}\nMessage: ${lastReceiptData.message}`;
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${lastReceiptData.tokenId}-Pavti.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function submitGrievanceWithToken(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('grievanceSubmitBtn');
+            const name = document.getElementById('grievanceName').value.trim();
+            const mobile = document.getElementById('grievanceMobile').value.trim();
+            const category = document.getElementById('grievanceCategory').value;
+            const message = document.getElementById('grievanceMessage').value.trim();
+            const tokenId = generateTokenId();
+            const nowText = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            lastReceiptData = { tokenId, time: nowText, name, mobile, category, message };
+            document.getElementById('grievanceTokenInput').value = tokenId;
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'पाठवत आहे...'; }
+            try {
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ token_id: tokenId, name, mobile, category, message })
+                });
+                document.getElementById('displayTokenEmailStatus').textContent = res.ok ? 'तक्रार यशस्वीरीत्या नोंदवली आहे.' : 'नोंदणी पूर्ण; फॉर्म एंडपॉइंट तपासा.';
+                if (res.ok) document.getElementById('grievanceForm').reset();
+            } catch {
+                document.getElementById('displayTokenEmailStatus').textContent = 'नेटवर्क तपासणी आवश्यक.';
+            } finally {
+                document.getElementById('displayTokenId').textContent = `टोकन: ${tokenId}`;
+                document.getElementById('displayTokenTime').textContent = nowText;
+                document.getElementById('displayTokenName').textContent = name;
+                document.getElementById('displayTokenMobile').textContent = mobile;
+                document.getElementById('displayTokenMessage').textContent = message;
+                document.getElementById('tokenSummaryCard').style.display = 'block';
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'ऑनलाइन नोंदवा / Submit'; }
+            }
+            return false;
+        }
+
+        function toggleLanguage() {
+            const mr = document.querySelectorAll('.lang-mr');
+            const en = document.querySelectorAll('.lang-en');
+            const btn = document.getElementById('langToggleBtn');
+            if (currentLang === 'mr') {
+                mr.forEach(el => el.classList.add('hidden'));
+                en.forEach(el => el.classList.remove('hidden'));
+                btn.textContent = 'मराठी';
+                currentLang = 'en';
+            } else {
+                en.forEach(el => el.classList.add('hidden'));
+                mr.forEach(el => el.classList.remove('hidden'));
+                btn.textContent = 'English';
+                currentLang = 'mr';
+            }
+            renderVisitorTrace();
+            updateRtiToggleLabel();
+        }
+
+        function searchWebsite() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const status = document.getElementById('searchStatus');
+            const cards = document.querySelectorAll('.container .card');
+            if (!q) {
+                cards.forEach(c => c.classList.remove('search-hidden'));
+                status.style.display = 'none';
+                return;
+            }
+            let count = 0;
+            cards.forEach(c => {
+                const match = c.textContent.toLowerCase().includes(q);
+                c.classList.toggle('search-hidden', !match);
+                if (match) count++;
+            });
+            status.style.display = 'block';
+            status.textContent = count ? `"${q}" साठी ${count} विभागात माहिती आढळली.` : `"${q}" साठी माहिती आढळली नाही.`;
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            searchWebsite();
+            input.focus();
+        }
+
+        function openLightbox(imgEl) {
+            const modal = document.getElementById('photoLightbox');
+            document.getElementById('lightboxImg').src = imgEl.getAttribute('src');
+            document.getElementById('lightboxCaption').textContent = imgEl.getAttribute('alt') || '';
+            modal.classList.add('open');
+        }
+
+        function closeLightbox(event) {
+            const modal = document.getElementById('photoLightbox');
+            if (event.target === modal || event.target.classList.contains('lightbox-close')) {
+                modal.classList.remove('open');
+                document.getElementById('lightboxImg').src = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVisitorTrace();
+            initInteractiveAutoScroll('statsTrack', 'statsWrapper', 0.7);
+            initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 0.7);
+            initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 0.7);
+            document.querySelectorAll('img').forEach(img => {
+                if (img.id !== 'lightboxImg') img.addEventListener('click', () => openLightbox(img));
+            });
+            document.querySelectorAll('a.rti-trigger').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openRtiDropdownAndScroll(); }));
+            fetch('./site.json?_=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+                if (!d) return;
+                if (d.header?.emblem_logo) document.getElementById('emblemImg').src = d.header.emblem_logo;
+                if (d.ticker?.notice) document.getElementById('ticker-mr').textContent = d.ticker.notice;
+                if (d.ticker?.notice_en) document.getElementById('ticker-en').textContent = d.ticker.notice_en;
+            }).catch(() => {});
+        });
+    </script>
+</body>
+</html>
