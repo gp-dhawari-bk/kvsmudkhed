@@ -1,138 +1,172 @@
 {
   "meta": {
-    "title": "ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड",
-    "title_en": "Gram Panchayat Office Dhawari Bk., Tal. Bhokar, Dist. Nanded",
-    "slogan": "स्मार्ट गाव, सक्षम ग्रामपंचायत — सहभागातूनच सर्वांगीण विकास",
-    "slogan_en": "Smart Village, Empowered Panchayat — Inclusive Development Through Participation",
+    "title": "ग्रामपंचायत धावरी बु.",
+    "title_en": "Gram Panchayat Dhawari Bk.",
+    "slogan": "स्वच्छ, सक्षम व डिजिटल धावरी बु.",
+    "slogan_en": "Clean, Capable & Digital Dhawari Bk.",
     "domain": "gpdhawri.in",
-    "email": "GPDHAVRIBK@GMAIL.COM",
-    "phone": "7385948142",
-    "office_address": "ग्रामपंचायत कार्यालय धावरी बु., मु. धावरी बु., ता. भोकर, जि. नांदेड - 431801",
-    "office_hours": "सोमवार ते शनिवार: सकाळी ९:४५ ते सायं. ६:१५ (शासकीय सुट्ट्या वगळता)",
-    "map_url": "https://maps.google.com/?q=Dhawari+Bk+Bhokar+Nanded+Maharashtra",
-    "weather_url": "https://www.google.com/search?q=Bhokar+Nanded+weather",
+    "email": "gpdhawri@gmail.com",
+    "phone": "+91-0000000000",
+    "office_address": "ग्रामपंचायत कार्यालय धावरी बु., ता. भोकर, जि. नांदेड",
+    "office_hours": "सोमवार ते शुक्रवार, सकाळी ९:४५ ते सायंकाळी ६:१५",
+    "map_url": "https://maps.google.com/?q=Dhawari+Bk+Bhokar+Nanded",
+    "weather_url": "https://mausam.imd.gov.in/",
     "formspree_url": "https://formspree.io/f/mqpbkkbk",
-    "facebook_url": "https://www.facebook.com/profile.php?id=61596961332778",
-    "instagram_url": "#",
+    "facebook_url": "https://www.facebook.com/",
+    "instagram_url": "https://www.instagram.com/",
     "rdd_social_url": "https://rdd.maharashtra.gov.in/",
     "meetingonline_url": "https://meetingonline.gov.in/"
   },
   "header": {
-    "emblem_logo": "/assets/media/mh-emblem.png",
-    "campaign_logo": "/assets/media/samruddha-panchayat.png",
-    "qr_image": "/assets/media/payment-qr.png"
+    "emblem_logo": "/assets/media/ashoka.jpeg",
+    "campaign_logo": "/assets/media/LOGO.jpg",
+    "qr_image": "/assets/media/qrcode.jpeg"
   },
-  "state_leaders": [
-    { "name": "मुख्यमंत्री", "name_en": "Chief Minister", "role": "मुख्यमंत्री, महाराष्ट्र राज्य", "role_en": "Chief Minister, Maharashtra", "office": "मंत्रालय, मुंबई", "office_en": "Mantralaya, Mumbai", "photo": "/assets/media/cm-maharashtra.jpg" },
-    { "name": "उपमुख्यमंत्री", "name_en": "Deputy Chief Minister", "role": "उपमुख्यमंत्री, महाराष्ट्र राज्य", "role_en": "Deputy Chief Minister, Maharashtra", "office": "मंत्रालय, मुंबई", "office_en": "Mantralaya, Mumbai", "photo": "/assets/media/dcm-maharashtra.jpg" },
-    { "name": "ग्रामविकास मंत्री", "name_en": "Rural Development Minister", "role": "मंत्री, ग्रामविकास विभाग", "role_en": "Minister, Rural Development Dept.", "office": "मंत्रालय, मुंबई", "office_en": "Mantralaya, Mumbai", "photo": "/assets/media/rd-minister.jpg" }
-  ],
-  "senior_leaders": [
-    { "name": "विभागीय आयुक्त", "name_en": "Divisional Commissioner", "role": "विभागीय आयुक्त", "role_en": "Divisional Commissioner", "office": "छत्रपती संभाजीनगर विभाग", "office_en": "Chhatrapati Sambhajinagar Division", "photo": "/assets/media/divisional-commissioner.jpg" },
-    { "name": "मुख्य कार्यकारी अधिकारी (CEO)", "name_en": "Chief Executive Officer (CEO)", "role": "मुख्य कार्यकारी अधिकारी", "role_en": "Chief Executive Officer", "office": "जिल्हा परिषद, नांदेड", "office_en": "Zilla Parishad, Nanded", "photo": "/assets/media/ceo-nanded.jpg" }
-  ],
   "ticker": {
-    "suvichar": "स्वच्छ गाव, सक्षम ग्रामपंचायत — सहभागातूनच सर्वांगीण विकास.",
-    "suvichar_en": "Clean village, capable Gram Panchayat — inclusive growth through participation.",
-    "notice": "लोकसेवा हक्क अधिनियम २०१५ अंतर्गत ७ प्रमाणपत्रांसाठी ऑनलाइन अर्ज सुविधा सुरू. पिनकोड: 431801.",
-    "notice_en": "Online RTS certificate applications open for 7 services. PIN: 431801."
+    "suvichar": "ग्रामविकासात लोकसहभाग हाच खरा पाया आहे.",
+    "suvichar_en": "Public participation is the foundation of village development.",
+    "notice": "कर भरणा व दाखल्यांसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.",
+    "notice_en": "Contact Gram Panchayat office for tax payment and certificates."
   },
   "quick_stats": {
-    "population": 1034,
-    "households": 235,
-    "voters": null,
-    "wards": null,
-    "area_ha": null,
-    "forest_ha": null,
-    "literacy_pct": 64.31
+    "population": 0,
+    "households": 0,
+    "voters": 0,
+    "wards": 3,
+    "area_ha": 0,
+    "forest_ha": 0,
+    "literacy_pct": 0
   },
   "demographics": {
-    "population": { "male": 535, "female": 499, "other": 0, "total": 1034 },
-    "voters": { "male": null, "female": null, "other": null, "total": null }
+    "population": { "male": 0, "female": 0, "other": 0, "total": 0 },
+    "voters": { "male": 0, "female": 0, "other": 0, "total": 0 }
   },
   "about": {
-    "history": "धावरी बु. हे नांदेड जिल्ह्यातील भोकर तालुक्यातील गाव असून ग्रामपंचायतीमार्फत लोकसहभागातून विकास उपक्रम राबवले जातात.",
-    "history_en": "Dhawari Bk. is a village in Bhokar taluka, Nanded district, implementing community-led development.",
-    "vision": "स्वच्छ, हरित, डिजिटल आणि स्वावलंबी गाव निर्माण करणे.",
-    "vision_en": "Build a clean, green, digital, and self-reliant village.",
+    "history": "धावरी बु. ग्रामपंचायत, ता. भोकर, जि. नांदेड येथील अधिकृत नागरिक माहिती पोर्टल.",
+    "history_en": "Official citizen portal for Gram Panchayat Dhawari Bk., Taluka Bhokar, District Nanded.",
+    "vision": "पारदर्शक प्रशासन, डिजिटल सेवा आणि शाश्वत ग्रामविकास.",
+    "vision_en": "Transparent governance, digital services, and sustainable village development.",
     "emergency_contacts": [
-      { "service": "पोलीस हेल्पलाइन", "service_en": "Police Helpline", "phone": "112 / 100" },
-      { "service": "रुग्णवाहिका", "service_en": "Ambulance", "phone": "108 / 102" },
-      { "service": "अग्निशमन दल", "service_en": "Fire Service", "phone": "101" },
-      { "service": "महावितरण (MSEB)", "service_en": "MSEDCL / Power", "phone": "1912 / 1800-233-3435" },
-      { "service": "ग्रामपंचायत कार्यालय", "service_en": "Gram Panchayat Office", "phone": "7385948142" }
+      { "service": "रुग्णवाहिका / Ambulance", "service_en": "Ambulance", "phone": "108" },
+      { "service": "पोलीस मदत / Police", "service_en": "Police", "phone": "112" }
     ]
   },
-  "village_progress_dashboard": {
-    "score_pct": 64,
-    "status_label": "प्रगतीपथावर",
-    "status_label_en": "In Progress",
-    "indicators": [
-      { "label": "एकूण कुटुंबे (२०११)", "label_en": "Households (2011)", "value": "235", "progress_pct": 70 },
-      { "label": "अंदाजित लोकसंख्या (२०२६)", "label_en": "Est. Population (2026)", "value": "1,261", "progress_pct": 75 },
-      { "label": "साक्षरता दर (२०११)", "label_en": "Literacy Rate (2011)", "value": "64.31%", "progress_pct": 64 },
-      { "label": "कार्यरत शाळा", "label_en": "Active Schools", "value": "1 (ZP School)", "progress_pct": 80 }
-    ]
-  },
+  "state_leaders": [
+    {
+      "name": "मा. मुख्यमंत्री, महाराष्ट्र राज्य",
+      "name_en": "Hon. Chief Minister, Maharashtra",
+      "role": "राज्य नेतृत्व",
+      "role_en": "State Leadership",
+      "office": "मंत्रालय, मुंबई",
+      "office_en": "Mantralaya, Mumbai",
+      "photo": "/assets/media/cm.jpeg"
+    },
+    {
+      "name": "मा. उपमुख्यमंत्री, महाराष्ट्र राज्य",
+      "name_en": "Hon. Deputy Chief Minister, Maharashtra",
+      "role": "राज्य नेतृत्व",
+      "role_en": "State Leadership",
+      "office": "मंत्रालय, मुंबई",
+      "office_en": "Mantralaya, Mumbai",
+      "photo": "/assets/media/dycm.jpeg"
+    },
+    {
+      "name": "मा. मंत्री, ग्रामविकास विभाग",
+      "name_en": "Hon. Minister, Rural Development",
+      "role": "ग्रामविकास विभाग",
+      "role_en": "Rural Development Dept.",
+      "office": "महाराष्ट्र शासन",
+      "office_en": "Govt. of Maharashtra",
+      "photo": "/assets/media/mantri.jpeg"
+    }
+  ],
+  "senior_leaders": [
+    {
+      "name": "विभागीय आयुक्त",
+      "name_en": "Divisional Commissioner",
+      "role": "वरिष्ठ मार्गदर्शन",
+      "role_en": "Senior Guidance",
+      "office": "महसूल विभाग",
+      "office_en": "Revenue Division",
+      "photo": "/assets/media/ayukt.jpeg"
+    },
+    {
+      "name": "मुख्य कार्यकारी अधिकारी",
+      "name_en": "Chief Executive Officer",
+      "role": "जिल्हा परिषद नांदेड",
+      "role_en": "ZP Nanded",
+      "office": "जि.प. नांदेड",
+      "office_en": "ZP Nanded",
+      "photo": "/assets/media/ceo.jpeg"
+    }
+  ],
   "officials": [
-    { "name": "बाळाजी शेषराव सूर्यवंशी", "role": "प्रशासक", "role_en": "Administrator", "ward": "सर्व वॉर्ड", "photo": "/assets/media/official-1.jpg" },
-    { "name": "तुळशीदास विठ्ठलराव वानसागर", "role": "ग्रामपंचायत अधिकारी", "role_en": "Panchayat Secretary", "ward": "कार्यालय", "photo": "/assets/media/official-2.jpg" },
-    { "name": "प्रकाश सुभाष साईनवार", "role": "संगणक परिचालक", "role_en": "Computer Operator", "ward": "ई-सेवा", "photo": "/assets/media/official-3.jpg" }
+    {
+      "name": "प्रशासक / सरपंच",
+      "role": "प्रशासक",
+      "role_en": "Administrator",
+      "ward": "धावरी बु.",
+      "photo": "/assets/media/prashask.jpeg"
+    },
+    {
+      "name": "ग्रामसेवक / ग्रामविकास अधिकारी",
+      "role": "ग्रामविकास अधिकारी",
+      "role_en": "Gram Vikas Adhikari",
+      "ward": "धावरी बु.",
+      "photo": "/assets/media/sachiv.jpeg"
+    },
+    {
+      "name": "ग्रामविकास कक्ष",
+      "role": "समन्वय",
+      "role_en": "Coordination",
+      "ward": "धावरी बु.",
+      "photo": "/assets/media/gramvikas.jpeg"
+    }
   ],
-  "schemes": [
-    { "name": "आवास योजना (PMAY / रमाई / शबरी)", "name_en": "Housing Schemes (PMAY / Ramai / Shabari)", "level": "केंद्र / राज्य", "eligibility": "पात्र कुटुंबे; ग्रामसभा यादीनुसार.", "eligibility_en": "Eligible households per Gram Sabha list." },
-    { "name": "स्वच्छ भारत मिशन (ग्रामीण)", "name_en": "Swachh Bharat Mission (Grameen)", "level": "केंद्र / राज्य", "eligibility": "वैयक्तिक व सार्वजनिक स्वच्छता.", "eligibility_en": "Individual and public sanitation." },
-    { "name": "जल जीवन मिशन", "name_en": "Jal Jeevan Mission", "level": "केंद्र / राज्य", "eligibility": "नळ पाणीपुरवठा जोडणी.", "eligibility_en": "Tap water connections." },
-    { "name": "१५ वा / १६ वा वित्त आयोग", "name_en": "15th / 16th Finance Commission", "level": "केंद्र", "eligibility": "मूलभूत नागरी सुविधा.", "eligibility_en": "Basic civic infrastructure." }
+  "projects": [
+    {
+      "title": "सिमेंट काँक्रीट रस्ता विकासकाम",
+      "title_en": "Cement Concrete Road Work",
+      "year": "2026",
+      "fund": "15th / 16th Finance",
+      "status": "ongoing"
+    }
   ],
-  "infrastructure": [
-    { "facility": "जि.प. प्राथमिक शाळा", "facility_en": "ZP Primary School", "details": "धावरी बु. प्राथमिक स्तर.", "details_en": "Primary education at Dhawari Bk." },
-    { "facility": "ग्रामपंचायत भवन", "facility_en": "Panchayat Bhawan", "details": "कार्यालय व ई-सेवा सुविधा.", "details_en": "Office and e-service counter." }
-  ],
+  "schemes": [],
+  "notices": [],
+  "infrastructure": [],
   "budget": {
     "year": "2026-27",
     "total_income": 0,
     "total_expense": 0,
-    "breakdown": [
-      { "category": "पाणीपुरवठा व स्वच्छता", "category_en": "Water & Sanitation", "amount": 0 },
-      { "category": "रस्ते व पायाभूत सुविधा", "category_en": "Roads & Infrastructure", "amount": 0 },
-      { "category": "पथदिवे व ऊर्जा", "category_en": "Streetlights & Power", "amount": 0 },
-      { "category": "प्रशासकीय व ई-सेवा", "category_en": "Admin & E-Services", "amount": 0 }
-    ]
+    "breakdown": []
   },
-  "culture_identity": [
-    { "title": "सण व उत्सव", "title_en": "Festivals", "description": "ग्रामस्थांच्या सहभागातून सण साजरे होतात.", "description_en": "Community-celebrated local festivals." }
-  ],
-  "employment_skills": [
-    { "category": "SHG", "title": "महिला बचत गट", "contact": "कार्यालयात संपर्क" }
-  ],
-  "education_youth": [
-    { "title": "जि.प. शाळा उपक्रम", "title_en": "ZP School Initiatives", "details": "गुणवत्ता व क्रीडा उपक्रम.", "details_en": "Quality and sports programs." }
-  ],
-  "environment_agri": [
-    { "initiative": "वृक्षारोपण व कचरा वर्गीकरण", "initiative_en": "Tree Plantation & Waste Segregation", "status": "सुरू", "status_en": "Ongoing" }
-  ],
-  "citizen_services_rts": [
-    { "sr_no": "1", "service_name": "जन्म नोंद दाखला", "service_name_en": "Birth Certificate", "timeline_days": "7 दिवस", "designated_officer": "ग्रामसेवक", "designated_officer_en": "Gramsevak", "docs_required": "जन्म नोंदवही/रुग्णालय संदर्भ, ओळखपत्र", "docs_required_en": "Birth register/hospital ref, ID", "notes": "CRS/कार्यालयीन नोंदीनुसार.", "notes_en": "Verified against CRS/office record." },
-    { "sr_no": "2", "service_name": "मृत्यू नोंद दाखला", "service_name_en": "Death Certificate", "timeline_days": "7 दिवस", "designated_officer": "ग्रामसेवक", "designated_officer_en": "Gramsevak", "docs_required": "मृत्यू नोंदवही/वैद्यकीय संदर्भ, ओळखपत्र", "docs_required_en": "Death register/medical ref, ID", "notes": "अधिकृत नोंदीनुसार.", "notes_en": "Verified against official record." },
-    { "sr_no": "3", "service_name": "विवाह नोंद दाखला", "service_name_en": "Marriage Certificate", "timeline_days": "7 दिवस", "designated_officer": "ग्रामसेवक", "designated_officer_en": "Gramsevak", "docs_required": "अर्ज, पुरावे व साक्षीदार तपशील", "docs_required_en": "Application, proofs, witnesses", "notes": "पडताळणीनंतर.", "notes_en": "Issued after verification." },
-    { "sr_no": "4", "service_name": "दारिद्र्य रेषेखालील असल्याचा दाखला", "service_name_en": "BPL Certificate", "timeline_days": "7 दिवस", "designated_officer": "सहायक गट विकास अधिकारी", "designated_officer_en": "Asst. BDO", "docs_required": "अर्ज, यादी संदर्भ व ओळखपत्र", "docs_required_en": "Application, list ref, ID", "notes": "सक्षम यादीनुसार.", "notes_en": "Per approved list." },
-    { "sr_no": "5", "service_name": "ग्रामपंचायत येणे बाकी नसल्याचा दाखला", "service_name_en": "No Dues Certificate", "timeline_days": "5 दिवस", "designated_officer": "ग्रामसेवक", "designated_officer_en": "Gramsevak", "docs_required": "नमुना ८ संदर्भ, कर भरणा पावती", "docs_required_en": "Form 8 ref, tax receipt", "notes": "थकबाकी शून्य असल्यास.", "notes_en": "Subject to zero dues." },
-    { "sr_no": "6", "service_name": "नमुना ८ चा उतारा", "service_name_en": "Form 8 Extract", "timeline_days": "5 दिवस", "designated_officer": "ग्रामसेवक", "designated_officer_en": "Gramsevak", "docs_required": "मालमत्ता क्र./नाव व अर्ज", "docs_required_en": "Property no./name, application", "notes": "मालमत्ता नोंदवहीनुसार.", "notes_en": "Per property register." },
-    { "sr_no": "7", "service_name": "निराधार असल्याचा दाखला", "service_name_en": "Destitute Certificate", "timeline_days": "20 दिवस", "designated_officer": "ग्रामसेवक", "designated_officer_en": "Gramsevak", "docs_required": "अर्ज, पुरावा व चौकशी अहवाल", "docs_required_en": "Application, proof, inquiry", "notes": "चौकशीनुसार.", "notes_en": "Per local inquiry." }
-  ],
+  "citizen_services_rts": [],
   "forms_pdf": [
-    { "title": "जन्म-मृत्यू नोंदणी अर्ज (PDF)", "url": "/assets/forms/birth-death.pdf" },
-    { "title": "माहितीचा अधिकार अर्ज (PDF)", "url": "/assets/forms/rti-form.pdf" }
+    { "title": "नमुना ८ अर्ज (8.pdf)", "url": "/assets/forms/8.pdf" },
+    { "title": "रहिवासी / NOC अर्ज (Residencenocfor.pdf)", "url": "/assets/forms/Residencenocfor.pdf" },
+    { "title": "जन्म-मृत्यू नोंद अर्ज (birthdeathform.pdf)", "url": "/assets/forms/birthdeathform.pdf" },
+    { "title": "माहिती अधिकार अर्ज (rti.pdf)", "url": "/assets/forms/rti.pdf" }
   ],
-  "projects": [
-    { "title": "सिमेंट काँक्रीट रस्ता काम", "title_en": "Cement Concrete Road Work", "year": "2026-27", "fund": "वित्त आयोग", "status": "ongoing" }
-  ],
-  "notices": [
-    { "date": "2026-12-21", "subject": "मासिक ग्रामसभा सूचना", "subject_en": "Monthly Gram Sabha Notice", "details": "सर्व ग्रामस्थांनी उपस्थित राहावे.", "details_en": "All residents requested to attend." }
-  ],
-  "gallery": { "photos": [], "videos": [] },
-  "rti_4_1_b": [
-    { "item_no": "1", "title": "संस्थेची रचना व कार्य", "title_en": "Structure & Functions", "value": "ग्रा.पं. कार्यालय धावरी बु., ता. भोकर, जि. नांदेड.", "value_en": "GP Office Dhawari Bk., Tal. Bhokar, Dist. Nanded." }
-  ]
+  "culture_identity": [],
+  "employment_skills": [],
+  "education_youth": [],
+  "environment_agri": [],
+  "gallery": {
+    "photos": [
+      { "src": "/assets/media/MANDIR.jpeg", "caption": "MANDIR.jpeg" },
+      { "src": "/assets/media/gpoffice.jpeg", "caption": "gpoffice.jpeg" },
+      { "src": "/assets/media/plantation.jpeg", "caption": "plantation.jpeg" },
+      { "src": "/assets/media/vikas.jpeg", "caption": "vikas.jpeg" },
+      { "src": "/assets/media/badge.png", "caption": "badge.png" }
+    ],
+    "videos": []
+  },
+  "rti_4_1_b": [],
+  "village_progress_dashboard": {
+    "score_pct": 0,
+    "status_label": "प्रगतीपथावर",
+    "status_label_en": "In Progress",
+    "indicators": []
+  }
 }
